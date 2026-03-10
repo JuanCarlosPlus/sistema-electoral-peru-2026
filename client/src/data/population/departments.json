@@ -1,0 +1,177 @@
+{
+  "10": {
+    "name": "Huanuco",
+    "population": 721047,
+    "urban": 318218,
+    "rural": 402829,
+    "capital": "Huánuco"
+  },
+  "11": {
+    "name": "Ica",
+    "population": 850765,
+    "urban": 790814,
+    "rural": 59951,
+    "capital": "Ica"
+  },
+  "12": {
+    "name": "Junin",
+    "population": 1246038,
+    "urban": 825263,
+    "rural": 420775,
+    "capital": "Huancayo"
+  },
+  "13": {
+    "name": "La Libertad",
+    "population": 1778080,
+    "urban": 1338907,
+    "rural": 439173,
+    "capital": "Trujillo"
+  },
+  "14": {
+    "name": "Lambayeque",
+    "population": 1197260,
+    "urban": 967475,
+    "rural": 229785,
+    "capital": "Chiclayo"
+  },
+  "15": {
+    "name": "Lima",
+    "population": 9485405,
+    "urban": 9434263,
+    "rural": 51142,
+    "capital": "Lima"
+  },
+  "16": {
+    "name": "Loreto",
+    "population": 883510,
+    "urban": 551513,
+    "rural": 331997,
+    "capital": "Iquitos"
+  },
+  "17": {
+    "name": "Madre de Dios",
+    "population": 141070,
+    "urban": 109882,
+    "rural": 31188,
+    "capital": "Puerto Maldonado"
+  },
+  "18": {
+    "name": "Moquegua",
+    "population": 174863,
+    "urban": 146901,
+    "rural": 27962,
+    "capital": "Moquegua"
+  },
+  "19": {
+    "name": "Pasco",
+    "population": 254065,
+    "urban": 158575,
+    "rural": 95490,
+    "capital": "Cerro de Pasco"
+  },
+  "20": {
+    "name": "Piura",
+    "population": 1856809,
+    "urban": 1440386,
+    "rural": 416423,
+    "capital": "Piura"
+  },
+  "21": {
+    "name": "Puno",
+    "population": 1172697,
+    "urban": 617193,
+    "rural": 555504,
+    "capital": "Puno"
+  },
+  "22": {
+    "name": "San Martin",
+    "population": 813381,
+    "urban": 547921,
+    "rural": 265460,
+    "capital": "Moyobamba"
+  },
+  "23": {
+    "name": "Tacna",
+    "population": 329332,
+    "urban": 305516,
+    "rural": 23816,
+    "capital": "Tacna"
+  },
+  "24": {
+    "name": "Tumbes",
+    "population": 224863,
+    "urban": 209693,
+    "rural": 15170,
+    "capital": "Tumbes"
+  },
+  "25": {
+    "name": "Ucayali",
+    "population": 496459,
+    "urban": 389590,
+    "rural": 106869,
+    "capital": "Pucallpa"
+  },
+  "01": {
+    "name": "Amazonas",
+    "population": 379384,
+    "urban": 166003,
+    "rural": 213381,
+    "capital": "Chachapoyas"
+  },
+  "02": {
+    "name": "Ancash",
+    "population": 1083519,
+    "urban": 687467,
+    "rural": 396052,
+    "capital": "Huaraz"
+  },
+  "03": {
+    "name": "Apurimac",
+    "population": 405759,
+    "urban": 135902,
+    "rural": 269857,
+    "capital": "Abancay"
+  },
+  "04": {
+    "name": "Arequipa",
+    "population": 1382730,
+    "urban": 1269362,
+    "rural": 113368,
+    "capital": "Arequipa"
+  },
+  "05": {
+    "name": "Ayacucho",
+    "population": 616176,
+    "urban": 337804,
+    "rural": 278372,
+    "capital": "Ayacucho"
+  },
+  "06": {
+    "name": "Cajamarca",
+    "population": 1341012,
+    "urban": 454983,
+    "rural": 886029,
+    "capital": "Cajamarca"
+  },
+  "07": {
+    "name": "Callao",
+    "population": 994494,
+    "urban": 994494,
+    "rural": 0,
+    "capital": "Callao"
+  },
+  "08": {
+    "name": "Cusco",
+    "population": 1205527,
+    "urban": 684288,
+    "rural": 521239,
+    "capital": "Cusco"
+  },
+  "09": {
+    "name": "Huancavelica",
+    "population": 347639,
+    "urban": 108199,
+    "rural": 239440,
+    "capital": "Huancavelica"
+  }
+}

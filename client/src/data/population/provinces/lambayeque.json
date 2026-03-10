@@ -1,0 +1,20 @@
+{
+  "1401": {
+    "name": "Chiclayo",
+    "population": 799675,
+    "urban": 736605,
+    "rural": 63070
+  },
+  "1402": {
+    "name": "Ferreñafe",
+    "population": 97415,
+    "urban": 51000,
+    "rural": 46415
+  },
+  "1403": {
+    "name": "Lambayeque",
+    "population": 300170,
+    "urban": 179870,
+    "rural": 120300
+  }
+}

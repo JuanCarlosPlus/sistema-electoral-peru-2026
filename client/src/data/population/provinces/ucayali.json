@@ -1,0 +1,26 @@
+{
+  "2501": {
+    "name": "Coronel Portillo",
+    "population": 366040,
+    "urban": 326090,
+    "rural": 39950
+  },
+  "2502": {
+    "name": "Atalaya",
+    "population": 57236,
+    "urban": 19000,
+    "rural": 38236
+  },
+  "2503": {
+    "name": "Padre Abad",
+    "population": 59447,
+    "urban": 35500,
+    "rural": 23947
+  },
+  "2504": {
+    "name": "Purús",
+    "population": 4736,
+    "urban": 2000,
+    "rural": 2736
+  }
+}

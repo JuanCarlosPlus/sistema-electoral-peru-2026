@@ -1,0 +1,20 @@
+{
+  "1701": {
+    "name": "Tambopata",
+    "population": 101789,
+    "urban": 84582,
+    "rural": 17207
+  },
+  "1702": {
+    "name": "Manu",
+    "population": 20700,
+    "urban": 8500,
+    "rural": 12200
+  },
+  "1703": {
+    "name": "Tahuamanu",
+    "population": 18581,
+    "urban": 12800,
+    "rural": 5781
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "080101": {
+    "name": "Cusco",
+    "population": 114630,
+    "urban": 114630,
+    "rural": 0
+  },
+  "080102": {
+    "name": "Ccorca",
+    "population": 2346,
+    "urban": 264,
+    "rural": 2082
+  },
+  "080103": {
+    "name": "Poroy",
+    "population": 7817,
+    "urban": 5990,
+    "rural": 1827
+  },
+  "080104": {
+    "name": "San Jerónimo",
+    "population": 47101,
+    "urban": 44568,
+    "rural": 2533
+  },
+  "080105": {
+    "name": "San Sebastián",
+    "population": 112536,
+    "urban": 107715,
+    "rural": 4821
+  },
+  "080106": {
+    "name": "Santiago",
+    "population": 90319,
+    "urban": 87930,
+    "rural": 2389
+  },
+  "080107": {
+    "name": "Saylla",
+    "population": 5765,
+    "urban": 4035,
+    "rural": 1730
+  },
+  "080108": {
+    "name": "Wanchaq",
+    "population": 63858,
+    "urban": 63858,
+    "rural": 0
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "2201": {
+    "name": "Moyobamba",
+    "population": 148092,
+    "urban": 87000,
+    "rural": 61092
+  },
+  "2202": {
+    "name": "Bellavista",
+    "population": 56545,
+    "urban": 30000,
+    "rural": 26545
+  },
+  "2203": {
+    "name": "El Dorado",
+    "population": 35077,
+    "urban": 8500,
+    "rural": 26577
+  },
+  "2204": {
+    "name": "Huallaga",
+    "population": 24448,
+    "urban": 12500,
+    "rural": 11948
+  },
+  "2205": {
+    "name": "Lamas",
+    "population": 83431,
+    "urban": 37000,
+    "rural": 46431
+  },
+  "2206": {
+    "name": "Mariscal Cáceres",
+    "population": 51349,
+    "urban": 28500,
+    "rural": 22849
+  },
+  "2207": {
+    "name": "Picota",
+    "population": 41721,
+    "urban": 21000,
+    "rural": 20721
+  },
+  "2208": {
+    "name": "Rioja",
+    "population": 126561,
+    "urban": 78421,
+    "rural": 48140
+  },
+  "2209": {
+    "name": "San Martín",
+    "population": 181177,
+    "urban": 144000,
+    "rural": 37177
+  },
+  "2210": {
+    "name": "Tocache",
+    "population": 64980,
+    "urban": 37000,
+    "rural": 27980
+  }
+}

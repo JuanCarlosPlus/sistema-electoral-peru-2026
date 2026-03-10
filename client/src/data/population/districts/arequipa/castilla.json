@@ -1,0 +1,86 @@
+{
+  "040401": {
+    "name": "Aplao",
+    "population": 8855,
+    "urban": 6800,
+    "rural": 2055
+  },
+  "040402": {
+    "name": "Andagua",
+    "population": 1125,
+    "urban": 680,
+    "rural": 445
+  },
+  "040403": {
+    "name": "Ayo",
+    "population": 323,
+    "urban": 200,
+    "rural": 123
+  },
+  "040404": {
+    "name": "Chachas",
+    "population": 1607,
+    "urban": 400,
+    "rural": 1207
+  },
+  "040405": {
+    "name": "Chilcaymarca",
+    "population": 765,
+    "urban": 300,
+    "rural": 465
+  },
+  "040406": {
+    "name": "Choco",
+    "population": 1028,
+    "urban": 350,
+    "rural": 678
+  },
+  "040407": {
+    "name": "Huancarqui",
+    "population": 1344,
+    "urban": 900,
+    "rural": 444
+  },
+  "040408": {
+    "name": "Machaguay",
+    "population": 660,
+    "urban": 200,
+    "rural": 460
+  },
+  "040409": {
+    "name": "Orcopampa",
+    "population": 8708,
+    "urban": 5800,
+    "rural": 2908
+  },
+  "040410": {
+    "name": "Pampacolca",
+    "population": 3065,
+    "urban": 1600,
+    "rural": 1465
+  },
+  "040411": {
+    "name": "Tipan",
+    "population": 464,
+    "urban": 150,
+    "rural": 314
+  },
+  "040412": {
+    "name": "Uñón",
+    "population": 282,
+    "urban": 100,
+    "rural": 182
+  },
+  "040413": {
+    "name": "Uraca",
+    "population": 4823,
+    "urban": 3000,
+    "rural": 1823
+  },
+  "040414": {
+    "name": "Viraco",
+    "population": 580,
+    "urban": 300,
+    "rural": 280
+  }
+}

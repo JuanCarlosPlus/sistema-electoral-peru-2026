@@ -1,0 +1,20 @@
+{
+  "1801": {
+    "name": "Mariscal Nieto",
+    "population": 81046,
+    "urban": 70615,
+    "rural": 10431
+  },
+  "1802": {
+    "name": "General Sánchez Cerro",
+    "population": 26542,
+    "urban": 8286,
+    "rural": 18256
+  },
+  "1803": {
+    "name": "Ilo",
+    "population": 67275,
+    "urban": 67000,
+    "rural": 275
+  }
+}

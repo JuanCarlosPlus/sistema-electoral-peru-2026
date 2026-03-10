@@ -1,0 +1,44 @@
+{
+  "0901": {
+    "name": "Huancavelica",
+    "population": 127889,
+    "urban": 49000,
+    "rural": 78889
+  },
+  "0902": {
+    "name": "Acobamba",
+    "population": 55578,
+    "urban": 10100,
+    "rural": 45478
+  },
+  "0903": {
+    "name": "Angaraes",
+    "population": 46686,
+    "urban": 10500,
+    "rural": 36186
+  },
+  "0904": {
+    "name": "Castrovirreyna",
+    "population": 15952,
+    "urban": 5200,
+    "rural": 10752
+  },
+  "0905": {
+    "name": "Churcampa",
+    "population": 40064,
+    "urban": 7400,
+    "rural": 32664
+  },
+  "0906": {
+    "name": "Huaytará",
+    "population": 20599,
+    "urban": 6999,
+    "rural": 13600
+  },
+  "0907": {
+    "name": "Tayacaja",
+    "population": 80871,
+    "urban": 19000,
+    "rural": 61871
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "040201": {
+    "name": "Camaná",
+    "population": 17830,
+    "urban": 16248,
+    "rural": 1582
+  },
+  "040202": {
+    "name": "José María Quimper",
+    "population": 4396,
+    "urban": 2784,
+    "rural": 1612
+  },
+  "040203": {
+    "name": "Mariano Nicolás Valcárcel",
+    "population": 6270,
+    "urban": 3936,
+    "rural": 2334
+  },
+  "040204": {
+    "name": "Mariscal Cáceres",
+    "population": 6093,
+    "urban": 5316,
+    "rural": 777
+  },
+  "040205": {
+    "name": "Nicolás de Piérola",
+    "population": 6795,
+    "urban": 5432,
+    "rural": 1363
+  },
+  "040206": {
+    "name": "Ocoña",
+    "population": 4876,
+    "urban": 3611,
+    "rural": 1265
+  },
+  "040207": {
+    "name": "Quilca",
+    "population": 739,
+    "urban": 492,
+    "rural": 247
+  },
+  "040208": {
+    "name": "Samuel Pastor",
+    "population": 12371,
+    "urban": 12052,
+    "rural": 319
+  }
+}

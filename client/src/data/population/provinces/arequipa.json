@@ -1,0 +1,50 @@
+{
+  "0401": {
+    "name": "Arequipa",
+    "population": 1080635,
+    "urban": 1063487,
+    "rural": 17148
+  },
+  "0402": {
+    "name": "Camaná",
+    "population": 59370,
+    "urban": 49871,
+    "rural": 9499
+  },
+  "0403": {
+    "name": "Caravelí",
+    "population": 41346,
+    "urban": 27488,
+    "rural": 13858
+  },
+  "0404": {
+    "name": "Castilla",
+    "population": 33629,
+    "urban": 19780,
+    "rural": 13849
+  },
+  "0405": {
+    "name": "Caylloma",
+    "population": 86771,
+    "urban": 66948,
+    "rural": 19823
+  },
+  "0406": {
+    "name": "Condesuyos",
+    "population": 16118,
+    "urban": 2835,
+    "rural": 13283
+  },
+  "0407": {
+    "name": "Islay",
+    "population": 52034,
+    "urban": 49588,
+    "rural": 2446
+  },
+  "0408": {
+    "name": "La Unión",
+    "population": 12827,
+    "urban": 2193,
+    "rural": 10634
+  }
+}

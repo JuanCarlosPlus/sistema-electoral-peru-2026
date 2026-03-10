@@ -1,0 +1,122 @@
+{
+  "040501": {
+    "name": "Chivay",
+    "population": 8489,
+    "urban": 6800,
+    "rural": 1689
+  },
+  "040502": {
+    "name": "Achoma",
+    "population": 1027,
+    "urban": 550,
+    "rural": 477
+  },
+  "040503": {
+    "name": "Cabanaconde",
+    "population": 2291,
+    "urban": 1500,
+    "rural": 791
+  },
+  "040504": {
+    "name": "Callalli",
+    "population": 2485,
+    "urban": 1400,
+    "rural": 1085
+  },
+  "040505": {
+    "name": "Caylloma",
+    "population": 3779,
+    "urban": 1800,
+    "rural": 1979
+  },
+  "040506": {
+    "name": "Coporaque",
+    "population": 1434,
+    "urban": 750,
+    "rural": 684
+  },
+  "040507": {
+    "name": "Huambo",
+    "population": 726,
+    "urban": 350,
+    "rural": 376
+  },
+  "040508": {
+    "name": "Huanca",
+    "population": 1866,
+    "urban": 800,
+    "rural": 1066
+  },
+  "040509": {
+    "name": "Ichupampa",
+    "population": 707,
+    "urban": 300,
+    "rural": 407
+  },
+  "040510": {
+    "name": "Lari",
+    "population": 1084,
+    "urban": 600,
+    "rural": 484
+  },
+  "040511": {
+    "name": "Lluta",
+    "population": 1310,
+    "urban": 600,
+    "rural": 710
+  },
+  "040512": {
+    "name": "Maca",
+    "population": 857,
+    "urban": 500,
+    "rural": 357
+  },
+  "040513": {
+    "name": "Madrigal",
+    "population": 535,
+    "urban": 300,
+    "rural": 235
+  },
+  "040514": {
+    "name": "San Antonio de Chuca",
+    "population": 1446,
+    "urban": 400,
+    "rural": 1046
+  },
+  "040515": {
+    "name": "Sibayo",
+    "population": 790,
+    "urban": 400,
+    "rural": 390
+  },
+  "040516": {
+    "name": "Tapay",
+    "population": 536,
+    "urban": 150,
+    "rural": 386
+  },
+  "040517": {
+    "name": "Tisco",
+    "population": 1540,
+    "urban": 500,
+    "rural": 1040
+  },
+  "040518": {
+    "name": "Tuti",
+    "population": 755,
+    "urban": 400,
+    "rural": 355
+  },
+  "040519": {
+    "name": "Yanque",
+    "population": 2319,
+    "urban": 1500,
+    "rural": 819
+  },
+  "040520": {
+    "name": "Majes",
+    "population": 53995,
+    "urban": 47748,
+    "rural": 6247
+  }
+}

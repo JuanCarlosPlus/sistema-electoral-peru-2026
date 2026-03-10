@@ -1,0 +1,32 @@
+{
+  "1101": {
+    "name": "Ica",
+    "population": 391519,
+    "urban": 369475,
+    "rural": 22044
+  },
+  "1102": {
+    "name": "Chincha",
+    "population": 226113,
+    "urban": 195671,
+    "rural": 30442
+  },
+  "1103": {
+    "name": "Nasca",
+    "population": 69157,
+    "urban": 62300,
+    "rural": 6857
+  },
+  "1104": {
+    "name": "Palpa",
+    "population": 12042,
+    "urban": 8568,
+    "rural": 3474
+  },
+  "1105": {
+    "name": "Pisco",
+    "population": 151934,
+    "urban": 144800,
+    "rural": 7134
+  }
+}

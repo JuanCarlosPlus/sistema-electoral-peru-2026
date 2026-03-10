@@ -1,0 +1,44 @@
+{
+  "1601": {
+    "name": "Maynas",
+    "population": 479866,
+    "urban": 371905,
+    "rural": 107961
+  },
+  "1602": {
+    "name": "Alto Amazonas",
+    "population": 123234,
+    "urban": 62000,
+    "rural": 61234
+  },
+  "1603": {
+    "name": "Loreto",
+    "population": 51983,
+    "urban": 18800,
+    "rural": 33183
+  },
+  "1604": {
+    "name": "Mariscal Ramón Castilla",
+    "population": 55974,
+    "urban": 16500,
+    "rural": 39474
+  },
+  "1605": {
+    "name": "Requena",
+    "population": 65692,
+    "urban": 24800,
+    "rural": 40892
+  },
+  "1606": {
+    "name": "Ucayali",
+    "population": 61816,
+    "urban": 20508,
+    "rural": 41308
+  },
+  "1607": {
+    "name": "Datem del Marañón",
+    "population": 44945,
+    "urban": 7000,
+    "rural": 37945
+  }
+}

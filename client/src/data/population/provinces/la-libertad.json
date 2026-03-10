@@ -1,0 +1,74 @@
+{
+  "1301": {
+    "name": "Trujillo",
+    "population": 970016,
+    "urban": 951034,
+    "rural": 18982
+  },
+  "1302": {
+    "name": "Ascope",
+    "population": 120311,
+    "urban": 104965,
+    "rural": 15346
+  },
+  "1303": {
+    "name": "Bolívar",
+    "population": 16575,
+    "urban": 3543,
+    "rural": 13032
+  },
+  "1304": {
+    "name": "Chepén",
+    "population": 86685,
+    "urban": 72724,
+    "rural": 13961
+  },
+  "1305": {
+    "name": "Julcán",
+    "population": 26740,
+    "urban": 4155,
+    "rural": 22585
+  },
+  "1306": {
+    "name": "Otuzco",
+    "population": 87625,
+    "urban": 20461,
+    "rural": 67164
+  },
+  "1307": {
+    "name": "Pacasmayo",
+    "population": 103985,
+    "urban": 96107,
+    "rural": 7878
+  },
+  "1308": {
+    "name": "Pataz",
+    "population": 82999,
+    "urban": 15832,
+    "rural": 67167
+  },
+  "1309": {
+    "name": "Sánchez Carrión",
+    "population": 144405,
+    "urban": 35340,
+    "rural": 109065
+  },
+  "1310": {
+    "name": "Santiago de Chuco",
+    "population": 52870,
+    "urban": 11861,
+    "rural": 41009
+  },
+  "1311": {
+    "name": "Gran Chimú",
+    "population": 30399,
+    "urban": 7090,
+    "rural": 23309
+  },
+  "1312": {
+    "name": "Virú",
+    "population": 155470,
+    "urban": 116795,
+    "rural": 38675
+  }
+}

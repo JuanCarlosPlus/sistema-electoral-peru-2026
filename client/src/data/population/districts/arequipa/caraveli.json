@@ -1,0 +1,80 @@
+{
+  "040301": {
+    "name": "Caravelí",
+    "population": 7836,
+    "urban": 5400,
+    "rural": 2436
+  },
+  "040302": {
+    "name": "Acarí",
+    "population": 4579,
+    "urban": 2800,
+    "rural": 1779
+  },
+  "040303": {
+    "name": "Atico",
+    "population": 3561,
+    "urban": 2900,
+    "rural": 661
+  },
+  "040304": {
+    "name": "Atiquipa",
+    "population": 1026,
+    "urban": 430,
+    "rural": 596
+  },
+  "040305": {
+    "name": "Bella Unión",
+    "population": 5724,
+    "urban": 3900,
+    "rural": 1824
+  },
+  "040306": {
+    "name": "Cahuacho",
+    "population": 771,
+    "urban": 258,
+    "rural": 513
+  },
+  "040307": {
+    "name": "Chala",
+    "population": 7906,
+    "urban": 6500,
+    "rural": 1406
+  },
+  "040308": {
+    "name": "Chaparra",
+    "population": 4272,
+    "urban": 1700,
+    "rural": 2572
+  },
+  "040309": {
+    "name": "Huanuhuanu",
+    "population": 2327,
+    "urban": 1200,
+    "rural": 1127
+  },
+  "040310": {
+    "name": "Jaquí",
+    "population": 1131,
+    "urban": 500,
+    "rural": 631
+  },
+  "040311": {
+    "name": "Lomas",
+    "population": 1173,
+    "urban": 500,
+    "rural": 673
+  },
+  "040312": {
+    "name": "Quicacha",
+    "population": 677,
+    "urban": 200,
+    "rural": 477
+  },
+  "040313": {
+    "name": "Yauca",
+    "population": 363,
+    "urban": 200,
+    "rural": 163
+  }
+}

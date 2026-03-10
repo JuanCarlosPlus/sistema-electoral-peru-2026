@@ -1,0 +1,80 @@
+{
+  "0801": {
+    "name": "Cusco",
+    "population": 447588,
+    "urban": 430550,
+    "rural": 17038
+  },
+  "0802": {
+    "name": "Acomayo",
+    "population": 22940,
+    "urban": 5575,
+    "rural": 17365
+  },
+  "0803": {
+    "name": "Anta",
+    "population": 56206,
+    "urban": 18568,
+    "rural": 37638
+  },
+  "0804": {
+    "name": "Calca",
+    "population": 65407,
+    "urban": 26227,
+    "rural": 39180
+  },
+  "0805": {
+    "name": "Canas",
+    "population": 32484,
+    "urban": 5805,
+    "rural": 26679
+  },
+  "0806": {
+    "name": "Canchis",
+    "population": 96937,
+    "urban": 61957,
+    "rural": 34980
+  },
+  "0807": {
+    "name": "Chumbivilcas",
+    "population": 66410,
+    "urban": 12810,
+    "rural": 53600
+  },
+  "0808": {
+    "name": "Espinar",
+    "population": 57582,
+    "urban": 32429,
+    "rural": 25153
+  },
+  "0809": {
+    "name": "La Convención",
+    "population": 147148,
+    "urban": 68908,
+    "rural": 78240
+  },
+  "0810": {
+    "name": "Paruro",
+    "population": 25264,
+    "urban": 4665,
+    "rural": 20599
+  },
+  "0811": {
+    "name": "Paucartambo",
+    "population": 42391,
+    "urban": 7765,
+    "rural": 34626
+  },
+  "0812": {
+    "name": "Quispicanchi",
+    "population": 87430,
+    "urban": 34263,
+    "rural": 53167
+  },
+  "0813": {
+    "name": "Urubamba",
+    "population": 59740,
+    "urban": 29891,
+    "rural": 29849
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "040801": {
+    "name": "Cotahuasi",
+    "population": 3028,
+    "urban": 1500,
+    "rural": 1528
+  },
+  "040802": {
+    "name": "Alca",
+    "population": 1525,
+    "urban": 350,
+    "rural": 1175
+  },
+  "040803": {
+    "name": "Charcana",
+    "population": 463,
+    "urban": 100,
+    "rural": 363
+  },
+  "040804": {
+    "name": "Huaynacotas",
+    "population": 1854,
+    "urban": 300,
+    "rural": 1554
+  },
+  "040805": {
+    "name": "Pampamarca",
+    "population": 1200,
+    "urban": 200,
+    "rural": 1000
+  },
+  "040806": {
+    "name": "Puyca",
+    "population": 2195,
+    "urban": 300,
+    "rural": 1895
+  },
+  "040807": {
+    "name": "Quechualla",
+    "population": 214,
+    "urban": 43,
+    "rural": 171
+  },
+  "040808": {
+    "name": "Sayla",
+    "population": 394,
+    "urban": 100,
+    "rural": 294
+  },
+  "040809": {
+    "name": "Tauria",
+    "population": 246,
+    "urban": 50,
+    "rural": 196
+  },
+  "040810": {
+    "name": "Tomepampa",
+    "population": 639,
+    "urban": 200,
+    "rural": 439
+  },
+  "040811": {
+    "name": "Toro",
+    "population": 1069,
+    "urban": 50,
+    "rural": 1019
+  }
+}

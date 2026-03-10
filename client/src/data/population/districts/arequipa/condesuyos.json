@@ -1,0 +1,50 @@
+{
+  "040601": {
+    "name": "Chuquibamba",
+    "population": 3138,
+    "urban": 1800,
+    "rural": 1338
+  },
+  "040602": {
+    "name": "Andaray",
+    "population": 725,
+    "urban": 200,
+    "rural": 525
+  },
+  "040603": {
+    "name": "Cayarani",
+    "population": 3048,
+    "urban": 400,
+    "rural": 2648
+  },
+  "040604": {
+    "name": "Chichas",
+    "population": 706,
+    "urban": 200,
+    "rural": 506
+  },
+  "040605": {
+    "name": "Iray",
+    "population": 1042,
+    "urban": 500,
+    "rural": 542
+  },
+  "040606": {
+    "name": "Río Grande",
+    "population": 3026,
+    "urban": 1200,
+    "rural": 1826
+  },
+  "040607": {
+    "name": "Salamanca",
+    "population": 1285,
+    "urban": 350,
+    "rural": 935
+  },
+  "040608": {
+    "name": "Yanaquihua",
+    "population": 3148,
+    "urban": 500,
+    "rural": 2648
+  }
+}

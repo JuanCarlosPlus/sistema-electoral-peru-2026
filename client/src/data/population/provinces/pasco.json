@@ -1,0 +1,20 @@
+{
+  "1901": {
+    "name": "Pasco",
+    "population": 137262,
+    "urban": 107575,
+    "rural": 29687
+  },
+  "1902": {
+    "name": "Daniel Alcides Carrión",
+    "population": 48518,
+    "urban": 15800,
+    "rural": 32718
+  },
+  "1903": {
+    "name": "Oxapampa",
+    "population": 68285,
+    "urban": 35200,
+    "rural": 33085
+  }
+}

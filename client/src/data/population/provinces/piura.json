@@ -1,0 +1,56 @@
+{
+  "2001": {
+    "name": "Piura",
+    "population": 799321,
+    "urban": 720837,
+    "rural": 78484
+  },
+  "2002": {
+    "name": "Ayabaca",
+    "population": 119287,
+    "urban": 17120,
+    "rural": 102167
+  },
+  "2003": {
+    "name": "Huancabamba",
+    "population": 111501,
+    "urban": 18826,
+    "rural": 92675
+  },
+  "2004": {
+    "name": "Morropón",
+    "population": 155790,
+    "urban": 88987,
+    "rural": 66803
+  },
+  "2005": {
+    "name": "Paita",
+    "population": 129892,
+    "urban": 120504,
+    "rural": 9388
+  },
+  "2006": {
+    "name": "Sullana",
+    "population": 311454,
+    "urban": 276253,
+    "rural": 35201
+  },
+  "2007": {
+    "name": "Talara",
+    "population": 144150,
+    "urban": 141277,
+    "rural": 2873
+  },
+  "2008": {
+    "name": "Sechura",
+    "population": 75831,
+    "urban": 56582,
+    "rural": 19249
+  },
+  "2009": {
+    "name": "Morrope",
+    "population": 49583,
+    "urban": 0,
+    "rural": 49583
+  }
+}

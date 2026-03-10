@@ -1,0 +1,260 @@
+{
+  "150101": {
+    "name": "Lima",
+    "population": 268352,
+    "urban": 268352,
+    "rural": 0
+  },
+  "150102": {
+    "name": "Ancón",
+    "population": 62928,
+    "urban": 62928,
+    "rural": 0
+  },
+  "150103": {
+    "name": "Ate",
+    "population": 599196,
+    "urban": 599196,
+    "rural": 0
+  },
+  "150104": {
+    "name": "Barranco",
+    "population": 29984,
+    "urban": 29984,
+    "rural": 0
+  },
+  "150105": {
+    "name": "Breña",
+    "population": 75925,
+    "urban": 75925,
+    "rural": 0
+  },
+  "150106": {
+    "name": "Carabayllo",
+    "population": 333045,
+    "urban": 330100,
+    "rural": 2945
+  },
+  "150107": {
+    "name": "Chaclacayo",
+    "population": 43428,
+    "urban": 43428,
+    "rural": 0
+  },
+  "150108": {
+    "name": "Chorrillos",
+    "population": 325547,
+    "urban": 325547,
+    "rural": 0
+  },
+  "150109": {
+    "name": "Cieneguilla",
+    "population": 47080,
+    "urban": 44846,
+    "rural": 2234
+  },
+  "150110": {
+    "name": "Comas",
+    "population": 520450,
+    "urban": 520450,
+    "rural": 0
+  },
+  "150111": {
+    "name": "El Agustino",
+    "population": 189924,
+    "urban": 189924,
+    "rural": 0
+  },
+  "150112": {
+    "name": "Independencia",
+    "population": 211360,
+    "urban": 211360,
+    "rural": 0
+  },
+  "150113": {
+    "name": "Jesús María",
+    "population": 71589,
+    "urban": 71589,
+    "rural": 0
+  },
+  "150114": {
+    "name": "La Molina",
+    "population": 171646,
+    "urban": 171646,
+    "rural": 0
+  },
+  "150115": {
+    "name": "La Victoria",
+    "population": 171779,
+    "urban": 171779,
+    "rural": 0
+  },
+  "150116": {
+    "name": "Lince",
+    "population": 50228,
+    "urban": 50228,
+    "rural": 0
+  },
+  "150117": {
+    "name": "Los Olivos",
+    "population": 371229,
+    "urban": 371229,
+    "rural": 0
+  },
+  "150118": {
+    "name": "Lurigancho",
+    "population": 218976,
+    "urban": 213730,
+    "rural": 5246
+  },
+  "150119": {
+    "name": "Lurín",
+    "population": 85132,
+    "urban": 82012,
+    "rural": 3120
+  },
+  "150120": {
+    "name": "Magdalena del Mar",
+    "population": 54656,
+    "urban": 54656,
+    "rural": 0
+  },
+  "150121": {
+    "name": "Pueblo Libre",
+    "population": 76114,
+    "urban": 76114,
+    "rural": 0
+  },
+  "150122": {
+    "name": "Miraflores",
+    "population": 85065,
+    "urban": 85065,
+    "rural": 0
+  },
+  "150123": {
+    "name": "Pachacamac",
+    "population": 132815,
+    "urban": 129500,
+    "rural": 3315
+  },
+  "150124": {
+    "name": "Pucusana",
+    "population": 17044,
+    "urban": 16500,
+    "rural": 544
+  },
+  "150125": {
+    "name": "Puente Piedra",
+    "population": 353489,
+    "urban": 353489,
+    "rural": 0
+  },
+  "150126": {
+    "name": "Punta Hermosa",
+    "population": 17084,
+    "urban": 17084,
+    "rural": 0
+  },
+  "150127": {
+    "name": "Punta Negra",
+    "population": 7934,
+    "urban": 7934,
+    "rural": 0
+  },
+  "150128": {
+    "name": "Rímac",
+    "population": 164911,
+    "urban": 164911,
+    "rural": 0
+  },
+  "150129": {
+    "name": "San Bartolo",
+    "population": 8060,
+    "urban": 8060,
+    "rural": 0
+  },
+  "150130": {
+    "name": "San Borja",
+    "population": 111928,
+    "urban": 111928,
+    "rural": 0
+  },
+  "150131": {
+    "name": "San Isidro",
+    "population": 54206,
+    "urban": 54206,
+    "rural": 0
+  },
+  "150132": {
+    "name": "San Juan de Lurigancho",
+    "population": 1038495,
+    "urban": 1038495,
+    "rural": 0
+  },
+  "150133": {
+    "name": "San Juan de Miraflores",
+    "population": 355219,
+    "urban": 355219,
+    "rural": 0
+  },
+  "150134": {
+    "name": "San Luis",
+    "population": 55092,
+    "urban": 55092,
+    "rural": 0
+  },
+  "150135": {
+    "name": "San Martín de Porres",
+    "population": 654083,
+    "urban": 654083,
+    "rural": 0
+  },
+  "150136": {
+    "name": "San Miguel",
+    "population": 135366,
+    "urban": 135366,
+    "rural": 0
+  },
+  "150137": {
+    "name": "Santa Anita",
+    "population": 213561,
+    "urban": 213561,
+    "rural": 0
+  },
+  "150138": {
+    "name": "Santa María del Mar",
+    "population": 1608,
+    "urban": 1608,
+    "rural": 0
+  },
+  "150139": {
+    "name": "Santa Rosa",
+    "population": 18751,
+    "urban": 18751,
+    "rural": 0
+  },
+  "150140": {
+    "name": "Santiago de Surco",
+    "population": 344242,
+    "urban": 344242,
+    "rural": 0
+  },
+  "150141": {
+    "name": "Surquillo",
+    "population": 91023,
+    "urban": 91023,
+    "rural": 0
+  },
+  "150142": {
+    "name": "Villa El Salvador",
+    "population": 393254,
+    "urban": 393254,
+    "rural": 0
+  },
+  "150143": {
+    "name": "Villa María del Triunfo",
+    "population": 398433,
+    "urban": 398433,
+    "rural": 0
+  }
+}

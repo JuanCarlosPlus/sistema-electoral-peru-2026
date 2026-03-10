@@ -1,0 +1,122 @@
+{
+  "0201": {
+    "name": "Huaraz",
+    "population": 163936,
+    "urban": 121028,
+    "rural": 42908
+  },
+  "0202": {
+    "name": "Aija",
+    "population": 7369,
+    "urban": 2200,
+    "rural": 5169
+  },
+  "0203": {
+    "name": "Antonio Raymondi",
+    "population": 14539,
+    "urban": 2600,
+    "rural": 11939
+  },
+  "0204": {
+    "name": "Asunción",
+    "population": 8383,
+    "urban": 1500,
+    "rural": 6883
+  },
+  "0205": {
+    "name": "Bolognesi",
+    "population": 25218,
+    "urban": 11400,
+    "rural": 13818
+  },
+  "0206": {
+    "name": "Carhuaz",
+    "population": 47812,
+    "urban": 15800,
+    "rural": 32012
+  },
+  "0207": {
+    "name": "Carlos Fermín Fitzcarrald",
+    "population": 21322,
+    "urban": 5900,
+    "rural": 15422
+  },
+  "0208": {
+    "name": "Casma",
+    "population": 48884,
+    "urban": 36200,
+    "rural": 12684
+  },
+  "0209": {
+    "name": "Corongo",
+    "population": 7530,
+    "urban": 2300,
+    "rural": 5230
+  },
+  "0210": {
+    "name": "Huari",
+    "population": 58823,
+    "urban": 16800,
+    "rural": 42023
+  },
+  "0211": {
+    "name": "Huarmey",
+    "population": 31074,
+    "urban": 23600,
+    "rural": 7474
+  },
+  "0212": {
+    "name": "Huaylas",
+    "population": 53889,
+    "urban": 17900,
+    "rural": 35989
+  },
+  "0213": {
+    "name": "Mariscal Luzuriaga",
+    "population": 20900,
+    "urban": 3800,
+    "rural": 17100
+  },
+  "0214": {
+    "name": "Ocros",
+    "population": 10110,
+    "urban": 3100,
+    "rural": 7010
+  },
+  "0215": {
+    "name": "Pallasca",
+    "population": 24710,
+    "urban": 7200,
+    "rural": 17510
+  },
+  "0216": {
+    "name": "Pomabamba",
+    "population": 28392,
+    "urban": 8100,
+    "rural": 20292
+  },
+  "0217": {
+    "name": "Recuay",
+    "population": 17850,
+    "urban": 7300,
+    "rural": 10550
+  },
+  "0218": {
+    "name": "Santa",
+    "population": 435807,
+    "urban": 399067,
+    "rural": 36740
+  },
+  "0219": {
+    "name": "Sihuas",
+    "population": 25896,
+    "urban": 5500,
+    "rural": 20396
+  },
+  "0220": {
+    "name": "Yungay",
+    "population": 53075,
+    "urban": 14267,
+    "rural": 38808
+  }
+}

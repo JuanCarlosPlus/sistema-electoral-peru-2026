@@ -1,0 +1,80 @@
+{
+  "0601": {
+    "name": "Cajamarca",
+    "population": 388140,
+    "urban": 230315,
+    "rural": 157825
+  },
+  "0602": {
+    "name": "Cajabamba",
+    "population": 79875,
+    "urban": 27900,
+    "rural": 51975
+  },
+  "0603": {
+    "name": "Celendín",
+    "population": 79084,
+    "urban": 22700,
+    "rural": 56384
+  },
+  "0604": {
+    "name": "Chota",
+    "population": 142984,
+    "urban": 33400,
+    "rural": 109584
+  },
+  "0605": {
+    "name": "Contumazá",
+    "population": 31369,
+    "urban": 11800,
+    "rural": 19569
+  },
+  "0606": {
+    "name": "Cutervo",
+    "population": 128119,
+    "urban": 29100,
+    "rural": 99019
+  },
+  "0607": {
+    "name": "Hualgayoc",
+    "population": 92665,
+    "urban": 23200,
+    "rural": 69465
+  },
+  "0608": {
+    "name": "Jaén",
+    "population": 199420,
+    "urban": 102500,
+    "rural": 96920
+  },
+  "0609": {
+    "name": "San Ignacio",
+    "population": 132157,
+    "urban": 24600,
+    "rural": 107557
+  },
+  "0610": {
+    "name": "San Marcos",
+    "population": 51031,
+    "urban": 10100,
+    "rural": 40931
+  },
+  "0611": {
+    "name": "San Miguel",
+    "population": 46043,
+    "urban": 7800,
+    "rural": 38243
+  },
+  "0612": {
+    "name": "San Pablo",
+    "population": 22325,
+    "urban": 5568,
+    "rural": 16757
+  },
+  "0613": {
+    "name": "Santa Cruz",
+    "population": 45800,
+    "urban": 10000,
+    "rural": 35800
+  }
+}

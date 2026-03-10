@@ -1,0 +1,20 @@
+{
+  "2401": {
+    "name": "Tumbes",
+    "population": 164404,
+    "urban": 154400,
+    "rural": 10004
+  },
+  "2402": {
+    "name": "Contralmirante Villar",
+    "population": 21438,
+    "urban": 18293,
+    "rural": 3145
+  },
+  "2403": {
+    "name": "Zarumilla",
+    "population": 39021,
+    "urban": 37000,
+    "rural": 2021
+  }
+}

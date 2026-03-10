@@ -1,0 +1,26 @@
+{
+  "2301": {
+    "name": "Tacna",
+    "population": 306363,
+    "urban": 291962,
+    "rural": 14401
+  },
+  "2302": {
+    "name": "Candarave",
+    "population": 8064,
+    "urban": 3000,
+    "rural": 5064
+  },
+  "2303": {
+    "name": "Jorge Basadre",
+    "population": 8948,
+    "urban": 6354,
+    "rural": 2594
+  },
+  "2304": {
+    "name": "Tarata",
+    "population": 5957,
+    "urban": 2200,
+    "rural": 3757
+  }
+}

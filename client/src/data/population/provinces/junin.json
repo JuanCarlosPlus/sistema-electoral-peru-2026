@@ -1,0 +1,56 @@
+{
+  "1201": {
+    "name": "Huancayo",
+    "population": 545615,
+    "urban": 466346,
+    "rural": 79269
+  },
+  "1202": {
+    "name": "Concepción",
+    "population": 55768,
+    "urban": 16901,
+    "rural": 38867
+  },
+  "1203": {
+    "name": "Chanchamayo",
+    "population": 186835,
+    "urban": 116411,
+    "rural": 70424
+  },
+  "1204": {
+    "name": "Jauja",
+    "population": 83796,
+    "urban": 37504,
+    "rural": 46292
+  },
+  "1205": {
+    "name": "Junín",
+    "population": 23681,
+    "urban": 13117,
+    "rural": 10564
+  },
+  "1206": {
+    "name": "Satipo",
+    "population": 203985,
+    "urban": 80478,
+    "rural": 123507
+  },
+  "1207": {
+    "name": "Tarma",
+    "population": 97627,
+    "urban": 56825,
+    "rural": 40802
+  },
+  "1208": {
+    "name": "Yauli",
+    "population": 32574,
+    "urban": 31044,
+    "rural": 1530
+  },
+  "1209": {
+    "name": "Chupaca",
+    "population": 52157,
+    "urban": 25637,
+    "rural": 26520
+  }
+}

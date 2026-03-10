@@ -1,0 +1,38 @@
+{
+  "040701": {
+    "name": "Mollendo",
+    "population": 27110,
+    "urban": 26393,
+    "rural": 717
+  },
+  "040702": {
+    "name": "Cocachacra",
+    "population": 8680,
+    "urban": 6260,
+    "rural": 2420
+  },
+  "040703": {
+    "name": "Dean Valdivia",
+    "population": 6970,
+    "urban": 5650,
+    "rural": 1320
+  },
+  "040704": {
+    "name": "Islay",
+    "population": 4890,
+    "urban": 4810,
+    "rural": 80
+  },
+  "040705": {
+    "name": "Mejía",
+    "population": 1137,
+    "urban": 1028,
+    "rural": 109
+  },
+  "040706": {
+    "name": "Punta de Bombón",
+    "population": 7247,
+    "urban": 5447,
+    "rural": 1800
+  }
+}

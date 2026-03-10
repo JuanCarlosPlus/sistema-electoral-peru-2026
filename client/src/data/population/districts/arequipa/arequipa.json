@@ -1,0 +1,176 @@
+{
+  "040101": {
+    "name": "Arequipa",
+    "population": 54095,
+    "urban": 54095,
+    "rural": 0
+  },
+  "040102": {
+    "name": "Alto Selva Alegre",
+    "population": 82412,
+    "urban": 82412,
+    "rural": 0
+  },
+  "040103": {
+    "name": "Cayma",
+    "population": 91802,
+    "urban": 91802,
+    "rural": 0
+  },
+  "040104": {
+    "name": "Cerro Colorado",
+    "population": 197954,
+    "urban": 192681,
+    "rural": 5273
+  },
+  "040105": {
+    "name": "Characato",
+    "population": 12949,
+    "urban": 10656,
+    "rural": 2293
+  },
+  "040106": {
+    "name": "Chiguata",
+    "population": 2939,
+    "urban": 1562,
+    "rural": 1377
+  },
+  "040107": {
+    "name": "Jacobo Hunter",
+    "population": 48326,
+    "urban": 48326,
+    "rural": 0
+  },
+  "040108": {
+    "name": "La Joya",
+    "population": 36092,
+    "urban": 27325,
+    "rural": 8767
+  },
+  "040109": {
+    "name": "Mariano Melgar",
+    "population": 52667,
+    "urban": 52667,
+    "rural": 0
+  },
+  "040110": {
+    "name": "Miraflores",
+    "population": 48677,
+    "urban": 48677,
+    "rural": 0
+  },
+  "040111": {
+    "name": "Mollebaya",
+    "population": 1869,
+    "urban": 1271,
+    "rural": 598
+  },
+  "040112": {
+    "name": "Paucarpata",
+    "population": 124755,
+    "urban": 124755,
+    "rural": 0
+  },
+  "040113": {
+    "name": "Pocsi",
+    "population": 547,
+    "urban": 219,
+    "rural": 328
+  },
+  "040114": {
+    "name": "Polobaya",
+    "population": 1425,
+    "urban": 426,
+    "rural": 999
+  },
+  "040115": {
+    "name": "Quequeña",
+    "population": 1324,
+    "urban": 919,
+    "rural": 405
+  },
+  "040116": {
+    "name": "Sabandía",
+    "population": 4368,
+    "urban": 3625,
+    "rural": 743
+  },
+  "040117": {
+    "name": "Sachaca",
+    "population": 23517,
+    "urban": 23517,
+    "rural": 0
+  },
+  "040118": {
+    "name": "San Juan de Siguas",
+    "population": 1867,
+    "urban": 685,
+    "rural": 1182
+  },
+  "040119": {
+    "name": "San Juan de Tarucani",
+    "population": 2129,
+    "urban": 348,
+    "rural": 1781
+  },
+  "040120": {
+    "name": "Santa Isabel de Siguas",
+    "population": 1264,
+    "urban": 483,
+    "rural": 781
+  },
+  "040121": {
+    "name": "Santa Rita de Siguas",
+    "population": 5659,
+    "urban": 2980,
+    "rural": 2679
+  },
+  "040122": {
+    "name": "Socabaya",
+    "population": 78135,
+    "urban": 78135,
+    "rural": 0
+  },
+  "040123": {
+    "name": "Tiabaya",
+    "population": 14677,
+    "urban": 13507,
+    "rural": 1170
+  },
+  "040124": {
+    "name": "Uchumayo",
+    "population": 13040,
+    "urban": 11903,
+    "rural": 1137
+  },
+  "040125": {
+    "name": "Vítor",
+    "population": 2693,
+    "urban": 1432,
+    "rural": 1261
+  },
+  "040126": {
+    "name": "Yanahuara",
+    "population": 25483,
+    "urban": 25483,
+    "rural": 0
+  },
+  "040127": {
+    "name": "Yarabamba",
+    "population": 1159,
+    "urban": 637,
+    "rural": 522
+  },
+  "040128": {
+    "name": "Yura",
+    "population": 28016,
+    "urban": 26421,
+    "rural": 1595
+  },
+  "040129": {
+    "name": "José Luis Bustamante y Rivero",
+    "population": 76711,
+    "urban": 76711,
+    "rural": 0
+  }
+}

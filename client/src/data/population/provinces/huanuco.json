@@ -1,0 +1,68 @@
+{
+  "1001": {
+    "name": "Huánuco",
+    "population": 309545,
+    "urban": 196000,
+    "rural": 113545
+  },
+  "1002": {
+    "name": "Ambo",
+    "population": 55483,
+    "urban": 13700,
+    "rural": 41783
+  },
+  "1003": {
+    "name": "Dos de Mayo",
+    "population": 42342,
+    "urban": 10000,
+    "rural": 32342
+  },
+  "1004": {
+    "name": "Huacaybamba",
+    "population": 19593,
+    "urban": 3000,
+    "rural": 16593
+  },
+  "1005": {
+    "name": "Huamalíes",
+    "population": 57957,
+    "urban": 13518,
+    "rural": 44439
+  },
+  "1006": {
+    "name": "Leoncio Prado",
+    "population": 132542,
+    "urban": 93300,
+    "rural": 39242
+  },
+  "1007": {
+    "name": "Marañón",
+    "population": 26620,
+    "urban": 4600,
+    "rural": 22020
+  },
+  "1008": {
+    "name": "Pachitea",
+    "population": 57976,
+    "urban": 10200,
+    "rural": 47776
+  },
+  "1009": {
+    "name": "Puerto Inca",
+    "population": 30100,
+    "urban": 6900,
+    "rural": 23200
+  },
+  "1010": {
+    "name": "Lauricocha",
+    "population": 24389,
+    "urban": 7000,
+    "rural": 17389
+  },
+  "1011": {
+    "name": "Yarowilca",
+    "population": 25500,
+    "urban": 4000,
+    "rural": 21500
+  }
+}

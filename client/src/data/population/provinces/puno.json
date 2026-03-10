@@ -1,0 +1,80 @@
+{
+  "2101": {
+    "name": "Puno",
+    "population": 219494,
+    "urban": 168152,
+    "rural": 51342
+  },
+  "2102": {
+    "name": "Azángaro",
+    "population": 110068,
+    "urban": 32000,
+    "rural": 78068
+  },
+  "2103": {
+    "name": "Carabaya",
+    "population": 72176,
+    "urban": 32500,
+    "rural": 39676
+  },
+  "2104": {
+    "name": "Chucuito",
+    "population": 126259,
+    "urban": 36000,
+    "rural": 90259
+  },
+  "2105": {
+    "name": "El Collao",
+    "population": 73362,
+    "urban": 30000,
+    "rural": 43362
+  },
+  "2106": {
+    "name": "Huancané",
+    "population": 59637,
+    "urban": 11000,
+    "rural": 48637
+  },
+  "2107": {
+    "name": "Lampa",
+    "population": 48223,
+    "urban": 16000,
+    "rural": 32223
+  },
+  "2108": {
+    "name": "Melgar",
+    "population": 69682,
+    "urban": 32000,
+    "rural": 37682
+  },
+  "2109": {
+    "name": "Moho",
+    "population": 23622,
+    "urban": 5000,
+    "rural": 18622
+  },
+  "2110": {
+    "name": "San Antonio De Putina",
+    "population": 60714,
+    "urban": 34000,
+    "rural": 26714
+  },
+  "2111": {
+    "name": "San Román",
+    "population": 307417,
+    "urban": 278193,
+    "rural": 29224
+  },
+  "2112": {
+    "name": "Sandia",
+    "population": 62147,
+    "urban": 11348,
+    "rural": 50799
+  },
+  "2113": {
+    "name": "Yunguyo",
+    "population": 39896,
+    "urban": 10000,
+    "rural": 29896
+  }
+}

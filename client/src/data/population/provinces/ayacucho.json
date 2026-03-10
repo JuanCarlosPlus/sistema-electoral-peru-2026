@@ -1,0 +1,74 @@
+{
+  "0501": {
+    "name": "Huamanga",
+    "population": 282194,
+    "urban": 220500,
+    "rural": 61694
+  },
+  "0502": {
+    "name": "Cangallo",
+    "population": 30968,
+    "urban": 4400,
+    "rural": 26568
+  },
+  "0503": {
+    "name": "Huanca Sancos",
+    "population": 8735,
+    "urban": 2800,
+    "rural": 5935
+  },
+  "0504": {
+    "name": "Huanta",
+    "population": 105567,
+    "urban": 41000,
+    "rural": 64567
+  },
+  "0505": {
+    "name": "La Mar",
+    "population": 80866,
+    "urban": 16500,
+    "rural": 64366
+  },
+  "0506": {
+    "name": "Lucanas",
+    "population": 53832,
+    "urban": 22500,
+    "rural": 31332
+  },
+  "0507": {
+    "name": "Parinacochas",
+    "population": 25836,
+    "urban": 11500,
+    "rural": 14336
+  },
+  "0508": {
+    "name": "Páucar del Sara Sara",
+    "population": 9351,
+    "urban": 3700,
+    "rural": 5651
+  },
+  "0509": {
+    "name": "Sucre",
+    "population": 10265,
+    "urban": 3004,
+    "rural": 7261
+  },
+  "0510": {
+    "name": "Víctor Fajardo",
+    "population": 21562,
+    "urban": 5000,
+    "rural": 16562
+  },
+  "0511": {
+    "name": "Vilcas Huamán",
+    "population": 20000,
+    "urban": 3400,
+    "rural": 16600
+  },
+  "0512": {
+    "name": "Huancasancos",
+    "population": 7000,
+    "urban": 2500,
+    "rural": 4500
+  }
+}

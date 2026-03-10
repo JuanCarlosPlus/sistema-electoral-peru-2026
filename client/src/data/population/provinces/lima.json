@@ -1,0 +1,62 @@
+{
+  "1501": {
+    "name": "Lima",
+    "population": 8574974,
+    "urban": 8567783,
+    "rural": 7191
+  },
+  "1502": {
+    "name": "Barranca",
+    "population": 148477,
+    "urban": 130652,
+    "rural": 17825
+  },
+  "1503": {
+    "name": "Cajatambo",
+    "population": 7828,
+    "urban": 3017,
+    "rural": 4811
+  },
+  "1504": {
+    "name": "Canta",
+    "population": 15122,
+    "urban": 5979,
+    "rural": 9143
+  },
+  "1505": {
+    "name": "Cañete",
+    "population": 240013,
+    "urban": 198099,
+    "rural": 41914
+  },
+  "1506": {
+    "name": "Huaral",
+    "population": 197384,
+    "urban": 155927,
+    "rural": 41457
+  },
+  "1507": {
+    "name": "Huarochirí",
+    "population": 90656,
+    "urban": 62175,
+    "rural": 28481
+  },
+  "1508": {
+    "name": "Huaura",
+    "population": 219059,
+    "urban": 180316,
+    "rural": 38743
+  },
+  "1509": {
+    "name": "Oyón",
+    "population": 22782,
+    "urban": 10903,
+    "rural": 11879
+  },
+  "1510": {
+    "name": "Yauyos",
+    "population": 24110,
+    "urban": 8011,
+    "rural": 16099
+  }
+}

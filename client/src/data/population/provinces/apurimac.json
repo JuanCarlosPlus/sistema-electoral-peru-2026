@@ -1,0 +1,44 @@
+{
+  "0301": {
+    "name": "Abancay",
+    "population": 123395,
+    "urban": 72500,
+    "rural": 50895
+  },
+  "0302": {
+    "name": "Andahuaylas",
+    "population": 159335,
+    "urban": 52000,
+    "rural": 107335
+  },
+  "0303": {
+    "name": "Antabamba",
+    "population": 10736,
+    "urban": 2100,
+    "rural": 8636
+  },
+  "0304": {
+    "name": "Aymaraes",
+    "population": 25553,
+    "urban": 5700,
+    "rural": 19853
+  },
+  "0305": {
+    "name": "Cotabambas",
+    "population": 50656,
+    "urban": 6602,
+    "rural": 44054
+  },
+  "0306": {
+    "name": "Chincheros",
+    "population": 28084,
+    "urban": 6500,
+    "rural": 21584
+  },
+  "0307": {
+    "name": "Grau",
+    "population": 22000,
+    "urban": 4500,
+    "rural": 17500
+  }
+}
