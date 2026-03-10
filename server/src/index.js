@@ -1,5 +1,7 @@
 import express from 'express';
 import cors from 'cors';
+import { resolve, dirname } from 'path';
+import { fileURLToPath } from 'url';
 import { config } from './config/env.js';
 import { connectDB } from './config/db.js';
 
@@ -14,6 +16,7 @@ import assignmentRoutes from './routes/assignments.js';
 // Middleware
 import { errorHandler } from './middleware/errorHandler.js';
 
+const __dirname = dirname(fileURLToPath(import.meta.url));
 const app = express();
 
 // Body parsing
@@ -24,7 +27,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(
   cors({
     origin: config.nodeEnv === 'production'
-      ? ['https://your-domain.com']
+      ? true
       : ['http://localhost:5173', 'http://localhost:3000'],
     credentials: true,
   })
@@ -42,6 +45,19 @@ app.use('/api/v1/mesas', mesaRoutes);
 app.use('/api/v1/locales', localRoutes);
 app.use('/api/v1/coverage', coverageRoutes);
 app.use('/api/v1/assignments', assignmentRoutes);
+
+// Serve static files in production
+if (config.nodeEnv === 'production') {
+  const clientDist = resolve(__dirname, '..', '..', 'client', 'dist');
+  app.use(express.static(clientDist));
+
+  // SPA fallback - all non-API routes serve index.html
+  app.get('*', (req, res) => {
+    if (!req.path.startsWith('/api')) {
+      res.sendFile(resolve(clientDist, 'index.html'));
+    }
+  });
+}
 
 // 404 handler
 app.use('/api/*', (req, res) => {

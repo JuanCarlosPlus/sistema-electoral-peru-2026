@@ -10,7 +10,7 @@ const popProvinceModules = import.meta.glob('../data/population/provinces/*.json
 const popDistrictModules = import.meta.glob('../data/population/districts/**/*.json');
 
 async function loadModule(modules, key) {
-  const match = Object.entries(modules).find(([path]) => path.includes(key));
+  const match = Object.entries(modules).find(([path]) => path.endsWith(key));
   if (!match) return null;
   const mod = await match[1]();
   return mod.default;
