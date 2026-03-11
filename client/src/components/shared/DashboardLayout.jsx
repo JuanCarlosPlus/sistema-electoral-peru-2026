@@ -2,15 +2,19 @@ import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 
-const NAV_ITEMS = [
+const ALL_NAV_ITEMS = [
   { path: '/dashboard', label: 'Dashboard', icon: '📊' },
   { path: '/dashboard/mapa', label: 'Mapa Cobertura', icon: '🗺️' },
   { path: '/dashboard/personeros', label: 'Personeros', icon: '👥' },
-  { path: '/dashboard/asignaciones', label: 'Asignaciones', icon: '📋' },
+  { path: '/dashboard/asignaciones', label: 'Asignaciones', icon: '📋', adminOnly: true },
 ];
 
 export default function DashboardLayout({ children }) {
   const { user, logout } = useAuth();
+  const isSupervisor = user?.role === 'supervisor';
+  const NAV_ITEMS = isSupervisor
+    ? ALL_NAV_ITEMS.filter(item => !item.adminOnly)
+    : ALL_NAV_ITEMS;
   const navigate = useNavigate();
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -43,7 +47,9 @@ export default function DashboardLayout({ children }) {
           {sidebarOpen && (
             <div style={styles.userInfo}>
               <div style={styles.userName}>{user?.name}</div>
-              <div style={styles.userRole}>{user?.role}</div>
+              <div style={styles.userRole}>
+                {isSupervisor ? `Supervisor - ${user.departmentName}` : user?.role}
+              </div>
             </div>
           )}
           <button onClick={logout} style={styles.logoutBtn}>

@@ -53,6 +53,7 @@ export const coverageAPI = {
 export const personeroAPI = {
   create: (data) => api.post('/personeros', data),
   validateDni: (dni) => api.post('/personeros/validate-dni', { dni }),
+  lookupDni: (dni) => api.post('/personeros/lookup-dni', { dni }),
   list: (params) => api.get('/personeros', { params }),
   getByDni: (dni) => api.get(`/personeros/by-dni/${dni}`),
   stats: () => api.get('/personeros/stats/summary'),

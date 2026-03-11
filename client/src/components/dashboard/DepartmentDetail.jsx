@@ -25,11 +25,12 @@ export default function DepartmentDetail() {
       vacias: acc.vacias + p.mesasVacias,
       asignadas: acc.asignadas + p.mesasAsignadas,
       confirmadas: acc.confirmadas + p.mesasConfirmadas,
+      personeros: acc.personeros + (p.totalPersoneros || 0),
     }),
-    { mesas: 0, electores: 0, vacias: 0, asignadas: 0, confirmadas: 0 }
+    { mesas: 0, electores: 0, vacias: 0, asignadas: 0, confirmadas: 0, personeros: 0 }
   );
   const totalCoverage = totals.mesas > 0
-    ? ((totals.asignadas + totals.confirmadas) / totals.mesas) * 100
+    ? Math.min((totals.personeros / totals.mesas) * 100, 100)
     : 0;
 
   if (loading) return <div style={{ textAlign: 'center', padding: '3rem', color: '#64748b' }}>Cargando...</div>;
@@ -49,6 +50,7 @@ export default function DepartmentDetail() {
           <h2 style={styles.title}>{deptName}</h2>
           <div style={styles.statsRow}>
             <span>{formatNumber(totals.mesas)} mesas</span>
+            <span>👥 {formatNumber(totals.personeros)} personeros</span>
             <span>{formatNumber(totals.electores)} electores</span>
             <span>{provinces.length} provincias</span>
           </div>
@@ -82,8 +84,8 @@ export default function DepartmentDetail() {
             <ProgressBar percent={prov.coveragePercent || 0} height={6} showLabel={false} />
             <div style={styles.cardStats}>
               <span>🗳️ {formatNumber(prov.totalMesas)}</span>
-              <span>✅ {prov.mesasAsignadas + prov.mesasConfirmadas}</span>
-              <span>⚪ {prov.mesasVacias}</span>
+              <span>👥 {prov.totalPersoneros || 0}</span>
+              <span>⚪ {Math.max(prov.totalMesas - (prov.totalPersoneros || 0), 0)} faltan</span>
             </div>
           </button>
         ))}

@@ -5,8 +5,10 @@ const userSchema = new mongoose.Schema({
   email:    { type: String, required: true, unique: true, lowercase: true },
   password: { type: String, required: true },
   nombre:   { type: String, required: true },
-  role:     { type: String, enum: ['admin', 'coordinator', 'viewer'], default: 'viewer' },
+  role:     { type: String, enum: ['admin', 'coordinator', 'supervisor', 'viewer'], default: 'viewer' },
   region:   { type: String },
+  departmentCode: { type: String },
+  departmentName: { type: String },
   active:   { type: Boolean, default: true },
 }, { timestamps: true });
 

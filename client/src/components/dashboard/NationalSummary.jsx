@@ -2,10 +2,13 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { coverageAPI } from '../../utils/api';
 import { formatNumber, formatPercent, getCoverageColor, getCoverageBgColor } from '../../utils/coverage';
+import { useAuth } from '../../context/AuthContext';
 import MetricCard from './MetricCard';
 import ProgressBar from './ProgressBar';
 
 export default function NationalSummary() {
+  const { user } = useAuth();
+  const isSupervisor = user?.role === 'supervisor';
   const [national, setNational] = useState(null);
   const [departments, setDepartments] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -54,33 +57,40 @@ export default function NationalSummary() {
           color="#8b5cf6"
         />
         <MetricCard
+          label="Personeros"
+          value={formatNumber(national.totalPersoneros || 0)}
+          icon="👥"
+          color="#10b981"
+        />
+        <MetricCard
           label="Cobertura"
           value={formatPercent(national.coveragePercent)}
           icon="📊"
           color={getCoverageColor(national.coveragePercent)}
-          subtitle={`${formatNumber(national.covered)} cubiertas`}
+          subtitle={`${formatNumber(national.covered)} de ${formatNumber(national.totalMesas)}`}
         />
         <MetricCard
-          label="Mesas Vacías"
-          value={formatNumber(national.mesasVacias)}
+          label="Faltan"
+          value={formatNumber(Math.max(national.totalMesas - (national.totalPersoneros || 0), 0))}
           icon="⚠️"
           color="#ef4444"
+          subtitle="mesas sin personero"
         />
       </div>
 
       {/* Progress bar */}
       <div style={styles.progressSection}>
-        <h3 style={styles.sectionTitle}>Cobertura Nacional</h3>
+        <h3 style={styles.sectionTitle}>{isSupervisor ? `Cobertura ${user.departmentName}` : 'Cobertura Nacional'}</h3>
         <ProgressBar percent={national.coveragePercent || 0} height={16} />
         <div style={styles.progressLegend}>
-          <span>🟢 Asignadas: {formatNumber(national.mesasAsignadas)}</span>
-          <span>✅ Confirmadas: {formatNumber(national.mesasConfirmadas)}</span>
-          <span>⚪ Vacías: {formatNumber(national.mesasVacias)}</span>
+          <span>👥 Personeros: {formatNumber(national.totalPersoneros || 0)}</span>
+          <span>🗳️ Mesas: {formatNumber(national.totalMesas)}</span>
+          <span>⚪ Sin cubrir: {formatNumber(Math.max(national.totalMesas - (national.totalPersoneros || 0), 0))}</span>
         </div>
       </div>
 
       {/* Department Cards */}
-      <h3 style={styles.sectionTitle}>Departamentos ({departments.length})</h3>
+      {!isSupervisor && <h3 style={styles.sectionTitle}>Departamentos ({departments.length})</h3>}
       <div style={styles.deptGrid}>
         {departments.map(dept => (
           <button
@@ -104,6 +114,7 @@ export default function NationalSummary() {
             <ProgressBar percent={dept.coveragePercent || 0} height={6} showLabel={false} />
             <div style={styles.deptStats}>
               <span>{formatNumber(dept.totalMesas)} mesas</span>
+              <span>👥 {formatNumber(dept.totalPersoneros || 0)}</span>
               <span>{formatNumber(dept.totalElectores)} electores</span>
             </div>
           </button>

@@ -5,9 +5,11 @@ export default function RegistrationForm() {
   const [form, setForm] = useState({
     dni: '', nombres: '', apellidoPaterno: '', apellidoMaterno: '',
     telefono: '', correo: '', region: '', provincia: '', distrito: '',
+    direccion: '', fechaNacimiento: '', ubigeo: '',
     grupoVotacion: '', referente: '', afiliado: false, experiencia: false,
   });
   const [dniStatus, setDniStatus] = useState(null); // null, 'checking', 'available', 'exists'
+  const [dniLocked, setDniLocked] = useState(false); // true when fields auto-filled from API
   const [submitStatus, setSubmitStatus] = useState(null); // null, 'sending', 'success', 'error'
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -17,8 +19,35 @@ export default function RegistrationForm() {
     if (form.dni.length !== 8) return;
     setDniStatus('checking');
     try {
-      const res = await personeroAPI.validateDni(form.dni);
-      setDniStatus(res.data.exists ? 'exists' : 'available');
+      const [validateRes, lookupRes] = await Promise.all([
+        personeroAPI.validateDni(form.dni),
+        personeroAPI.lookupDni(form.dni).catch(() => null),
+      ]);
+
+      if (validateRes.data.exists) {
+        setDniStatus('exists');
+        return;
+      }
+
+      setDniStatus('available');
+
+      // Auto-fill from Factiliza API
+      if (lookupRes?.data?.found) {
+        const d = lookupRes.data.data;
+        setForm(prev => ({
+          ...prev,
+          nombres: d.nombres || prev.nombres,
+          apellidoPaterno: d.apellidoPaterno || prev.apellidoPaterno,
+          apellidoMaterno: d.apellidoMaterno || prev.apellidoMaterno,
+          region: d.departamento || prev.region,
+          provincia: d.provincia || prev.provincia,
+          distrito: d.distrito || prev.distrito,
+          direccion: d.direccion || prev.direccion,
+          ubigeo: d.ubigeo || prev.ubigeo,
+          fechaNacimiento: d.fechaNacimiento || prev.fechaNacimiento,
+        }));
+        setDniLocked(true);
+      }
     } catch {
       setDniStatus(null);
     }
@@ -38,6 +67,18 @@ export default function RegistrationForm() {
     }
   };
 
+  const resetForm = () => {
+    setSubmitStatus(null);
+    setDniStatus(null);
+    setDniLocked(false);
+    setForm({
+      dni: '', nombres: '', apellidoPaterno: '', apellidoMaterno: '',
+      telefono: '', correo: '', region: '', provincia: '', distrito: '',
+      direccion: '', fechaNacimiento: '', ubigeo: '',
+      grupoVotacion: '', referente: '', afiliado: false, experiencia: false,
+    });
+  };
+
   if (submitStatus === 'success') {
     return (
       <div style={styles.container}>
@@ -46,10 +87,7 @@ export default function RegistrationForm() {
             <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>✅</div>
             <h2 style={{ color: '#16a34a', margin: '0 0 0.5rem' }}>¡Registro Exitoso!</h2>
             <p style={{ color: '#64748b' }}>Tu registro como personero ha sido recibido. Te contactaremos pronto.</p>
-            <button
-              onClick={() => { setSubmitStatus(null); setForm({ dni: '', nombres: '', apellidoPaterno: '', apellidoMaterno: '', telefono: '', correo: '', region: '', provincia: '', distrito: '', grupoVotacion: '', referente: '', afiliado: false, experiencia: false }); setDniStatus(null); }}
-              style={styles.btn}
-            >
+            <button onClick={resetForm} style={styles.btn}>
               Registrar otro personero
             </button>
           </div>
@@ -57,6 +95,10 @@ export default function RegistrationForm() {
       </div>
     );
   }
+
+  const lockedStyle = dniLocked
+    ? { ...styles.input, background: '#f1f5f9', color: '#475569' }
+    : styles.input;
 
   return (
     <div style={styles.container}>
@@ -77,13 +119,17 @@ export default function RegistrationForm() {
                 type="text"
                 maxLength={8}
                 value={form.dni}
-                onChange={e => { updateField('dni', e.target.value.replace(/\D/g, '')); setDniStatus(null); }}
+                onChange={e => {
+                  updateField('dni', e.target.value.replace(/\D/g, ''));
+                  setDniStatus(null);
+                  setDniLocked(false);
+                }}
                 onBlur={checkDni}
                 style={styles.input}
                 placeholder="12345678"
                 required
               />
-              {dniStatus === 'checking' && <span style={styles.dniMsg}>⏳</span>}
+              {dniStatus === 'checking' && <span style={styles.dniMsg}>⏳ Consultando...</span>}
               {dniStatus === 'available' && <span style={{ ...styles.dniMsg, color: '#16a34a' }}>✅ Disponible</span>}
               {dniStatus === 'exists' && <span style={{ ...styles.dniMsg, color: '#dc2626' }}>❌ Ya registrado</span>}
             </div>
@@ -93,19 +139,30 @@ export default function RegistrationForm() {
           <div style={styles.row}>
             <div style={styles.field}>
               <label style={styles.label}>Nombres *</label>
-              <input type="text" value={form.nombres} onChange={e => updateField('nombres', e.target.value)} style={styles.input} required />
+              <input type="text" value={form.nombres} disabled={dniLocked} style={lockedStyle} required
+                onChange={e => updateField('nombres', e.target.value)} />
             </div>
           </div>
           <div style={styles.row}>
             <div style={styles.field}>
               <label style={styles.label}>Apellido Paterno *</label>
-              <input type="text" value={form.apellidoPaterno} onChange={e => updateField('apellidoPaterno', e.target.value)} style={styles.input} required />
+              <input type="text" value={form.apellidoPaterno} disabled={dniLocked} style={lockedStyle} required
+                onChange={e => updateField('apellidoPaterno', e.target.value)} />
             </div>
             <div style={styles.field}>
               <label style={styles.label}>Apellido Materno</label>
-              <input type="text" value={form.apellidoMaterno} onChange={e => updateField('apellidoMaterno', e.target.value)} style={styles.input} />
+              <input type="text" value={form.apellidoMaterno} disabled={dniLocked} style={lockedStyle}
+                onChange={e => updateField('apellidoMaterno', e.target.value)} />
             </div>
           </div>
+
+          {/* Fecha nacimiento */}
+          {form.fechaNacimiento && (
+            <div style={styles.field}>
+              <label style={styles.label}>Fecha de Nacimiento</label>
+              <input type="text" value={form.fechaNacimiento} disabled style={lockedStyle} />
+            </div>
+          )}
 
           {/* Contact */}
           <div style={styles.row}>
@@ -123,16 +180,26 @@ export default function RegistrationForm() {
           <div style={styles.row}>
             <div style={styles.field}>
               <label style={styles.label}>Región *</label>
-              <input type="text" value={form.region} onChange={e => updateField('region', e.target.value)} style={styles.input} required />
+              <input type="text" value={form.region} disabled={dniLocked} style={lockedStyle} required
+                onChange={e => updateField('region', e.target.value)} />
             </div>
             <div style={styles.field}>
               <label style={styles.label}>Provincia</label>
-              <input type="text" value={form.provincia} onChange={e => updateField('provincia', e.target.value)} style={styles.input} />
+              <input type="text" value={form.provincia} disabled={dniLocked} style={lockedStyle}
+                onChange={e => updateField('provincia', e.target.value)} />
             </div>
             <div style={styles.field}>
               <label style={styles.label}>Distrito</label>
-              <input type="text" value={form.distrito} onChange={e => updateField('distrito', e.target.value)} style={styles.input} />
+              <input type="text" value={form.distrito} disabled={dniLocked} style={lockedStyle}
+                onChange={e => updateField('distrito', e.target.value)} />
             </div>
+          </div>
+
+          {/* Dirección */}
+          <div style={styles.field}>
+            <label style={styles.label}>Dirección</label>
+            <input type="text" value={form.direccion} disabled={dniLocked} style={lockedStyle}
+              onChange={e => updateField('direccion', e.target.value)} />
           </div>
 
           {/* Voting group */}

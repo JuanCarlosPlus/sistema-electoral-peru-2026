@@ -4,6 +4,7 @@ import {
   getPersoneros,
   getByDni,
   validateDni,
+  lookupDni,
   getPersonero,
   updatePersonero,
   getPersoneroStats,
@@ -15,6 +16,7 @@ const router = Router();
 // Public routes (registration)
 router.post('/', createPersonero);
 router.post('/validate-dni', validateDni);
+router.post('/lookup-dni', lookupDni);
 
 // Protected routes
 router.get('/', protect, getPersoneros);
