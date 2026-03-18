@@ -3,8 +3,6 @@ import { MapContainer, TileLayer, GeoJSON, useMap } from 'react-leaflet';
 import { useNavigate } from 'react-router-dom';
 import { coverageAPI } from '../../utils/api';
 import { getCoverageMapColor, formatPercent, formatNumber } from '../../utils/coverage';
-import { geoToOnpe } from '../../utils/ubigeoMapping';
-import { useAuth } from '../../context/AuthContext';
 
 // Auto-load all department GeoJSON
 const geoModules = import.meta.glob('../../data/geojson/departments.json', { eager: true });
@@ -22,9 +20,6 @@ export default function CoverageMapView() {
   const [coverage, setCoverage] = useState([]);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
-  const { user } = useAuth();
-  const isSupervisor = user?.role === 'supervisor';
-  const supervisorDeptCode = user?.departmentCode;
 
   useEffect(() => {
     coverageAPI.departments()
@@ -41,25 +36,24 @@ export default function CoverageMapView() {
   }, [coverage]);
 
   const style = (feature) => {
-    const geoCode = feature.properties.ubigeo || '';
-    const onpeCode = geoToOnpe(geoCode.substring(0, 2));
-    const data = coverageMap[onpeCode];
+    const ubigeo = feature.properties.UBIGEO || feature.properties.ubigeo || '';
+    const deptCode = ubigeo.substring(0, 2);
+    const data = coverageMap[deptCode];
     const pct = data?.coveragePercent || 0;
-    const dimmed = isSupervisor && onpeCode !== supervisorDeptCode;
 
     return {
-      fillColor: dimmed ? '#e2e8f0' : getCoverageMapColor(pct),
+      fillColor: getCoverageMapColor(pct),
       weight: 1.5,
       color: '#fff',
-      fillOpacity: dimmed ? 0.4 : 0.75,
+      fillOpacity: 0.75,
     };
   };
 
   const onEachFeature = (feature, layer) => {
-    const geoCode = feature.properties.ubigeo || '';
-    const onpeCode = geoToOnpe(geoCode.substring(0, 2));
-    const name = feature.properties.name || '';
-    const data = coverageMap[onpeCode];
+    const ubigeo = feature.properties.UBIGEO || feature.properties.ubigeo || '';
+    const deptCode = ubigeo.substring(0, 2);
+    const name = feature.properties.NOMBDEP || feature.properties.name || '';
+    const data = coverageMap[deptCode];
 
     if (data) {
       layer.bindTooltip(
@@ -79,8 +73,7 @@ export default function CoverageMapView() {
         e.target.setStyle({ fillOpacity: 0.75, weight: 1.5 });
       },
       click: () => {
-        if (isSupervisor && onpeCode !== supervisorDeptCode) return;
-        if (onpeCode) navigate(`/dashboard/departamento/${onpeCode}`);
+        if (deptCode) navigate(`/dashboard/departamento/${deptCode}`);
       },
     });
   };

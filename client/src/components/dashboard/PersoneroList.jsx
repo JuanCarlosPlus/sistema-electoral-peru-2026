@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { personeroAPI } from '../../utils/api';
 import { PERSONERO_STATUS, formatNumber } from '../../utils/coverage';
-import PersoneroModal from './PersoneroModal';
 
 export default function PersoneroList() {
   const [personeros, setPersoneros] = useState([]);
@@ -9,7 +8,6 @@ export default function PersoneroList() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
-  const [showModal, setShowModal] = useState(false);
 
   const loadPersoneros = async (page = 1) => {
     setLoading(true);
@@ -36,13 +34,6 @@ export default function PersoneroList() {
 
   return (
     <div>
-      {showModal && (
-        <PersoneroModal
-          onClose={() => setShowModal(false)}
-          onSuccess={() => { setShowModal(false); loadPersoneros(1); }}
-        />
-      )}
-
       {/* Filters */}
       <div style={styles.filters}>
         <form onSubmit={handleSearch} style={styles.searchForm}>
@@ -66,7 +57,6 @@ export default function PersoneroList() {
           <option value="reserva">Reserva</option>
           <option value="confirmado">Confirmado</option>
         </select>
-        <button onClick={() => setShowModal(true)} style={styles.addBtn}>+ Nuevo Personero</button>
       </div>
 
       {/* Total */}
@@ -165,11 +155,6 @@ const styles = {
   select: {
     padding: '0.6rem 0.8rem', border: '1.5px solid #e2e8f0',
     borderRadius: '8px', fontSize: '0.9rem', minWidth: '160px',
-  },
-  addBtn: {
-    padding: '0.6rem 1rem', background: '#16a34a', color: '#fff',
-    border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 600,
-    fontSize: '0.85rem', whiteSpace: 'nowrap',
   },
   totalBar: {
     fontSize: '0.85rem', color: '#64748b', marginBottom: '0.75rem',

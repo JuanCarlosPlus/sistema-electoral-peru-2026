@@ -1,14 +1,7 @@
 import Mesa from '../models/Mesa.js';
-import Personero from '../models/Personero.js';
 
-// Exclude exterior voting locations (AFRICA, AMERICA, ASIA, EUROPA, OCEANIA)
-const PERU_ONLY = { $match: { ubigeo: { $not: /^9/ } } };
-
-export async function getNationalSummary(deptCode) {
-  const pipeline = [PERU_ONLY];
-  if (deptCode) pipeline.push({ $match: { ubigeo: { $regex: `^${deptCode}` } } });
+export async function getNationalSummary() {
   const [result] = await Mesa.aggregate([
-    ...pipeline,
     {
       $group: {
         _id: null,
@@ -34,11 +27,8 @@ export async function getNationalSummary(deptCode) {
   return result || { totalMesas: 0, totalElectores: 0, mesasVacias: 0, mesasAsignadas: 0, mesasConfirmadas: 0, covered: 0, coveragePercent: 0 };
 }
 
-export async function getDepartmentCoverage(deptCode) {
-  const pipeline = [PERU_ONLY];
-  if (deptCode) pipeline.push({ $match: { ubigeo: { $regex: `^${deptCode}` } } });
+export async function getDepartmentCoverage() {
   return Mesa.aggregate([
-    ...pipeline,
     {
       $group: {
         _id: { $substr: ['$ubigeo', 0, 2] },
@@ -162,66 +152,4 @@ export async function getMesasByLocal(ubigeo, idLocal) {
     .populate('personeroId', 'dni nombres apellidoPaterno telefono')
     .sort('mesa')
     .lean();
-}
-
-// ── Personero count helpers (by address, regardless of assignment) ──
-
-export async function getPersoneroCountByDepartment(deptName) {
-  const match = deptName
-    ? { region: { $regex: new RegExp(`^${deptName}$`, 'i') } }
-    : {};
-  const [result] = await Personero.aggregate([
-    { $match: { active: true, ...match } },
-    { $group: { _id: null, total: { $sum: 1 } } },
-  ]);
-  return result?.total || 0;
-}
-
-export async function getPersonerosByDepartment(deptName) {
-  const pipeline = [{ $match: { active: true } }];
-  if (deptName) {
-    pipeline.push({ $match: { region: { $regex: new RegExp(`^${deptName}$`, 'i') } } });
-  }
-  return Personero.aggregate([
-    ...pipeline,
-    {
-      $group: {
-        _id: { $toUpper: '$region' },
-        totalPersoneros: { $sum: 1 },
-      },
-    },
-    { $sort: { _id: 1 } },
-  ]);
-}
-
-export async function getPersonerosByProvince(deptName) {
-  return Personero.aggregate([
-    { $match: { active: true, region: { $regex: new RegExp(`^${deptName}$`, 'i') } } },
-    {
-      $group: {
-        _id: { $toUpper: '$provincia' },
-        totalPersoneros: { $sum: 1 },
-      },
-    },
-    { $sort: { _id: 1 } },
-  ]);
-}
-
-export async function getPersonerosByDistrict(provName, deptName) {
-  return Personero.aggregate([
-    {
-      $match: {
-        active: true,
-        region: { $regex: new RegExp(`^${deptName}$`, 'i') },
-        provincia: { $regex: new RegExp(`^${provName}$`, 'i') },
-      },
-    },
-    {
-      $group: {
-        _id: { $toUpper: '$distrito' },
-        totalPersoneros: { $sum: 1 },
-      },
-    },
-    { $sort: { _id: 1 } },
-  ]);
 }

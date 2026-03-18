@@ -2,19 +2,22 @@ import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 
-const ALL_NAV_ITEMS = [
+const NAV_ITEMS = [
   { path: '/dashboard', label: 'Dashboard', icon: '📊' },
   { path: '/dashboard/mapa', label: 'Mapa Cobertura', icon: '🗺️' },
   { path: '/dashboard/personeros', label: 'Personeros', icon: '👥' },
-  { path: '/dashboard/asignaciones', label: 'Asignaciones', icon: '📋', adminOnly: true },
+  { path: '/dashboard/asignaciones', label: 'Asignaciones', icon: '📋' },
+];
+
+const ADMIN_ITEMS = [
+  { path: '/dashboard/directivos', label: 'Directivos', icon: '🏛️' },
+  { path: '/dashboard/cargos', label: 'Cargos', icon: '🏷️' },
+  { path: '/dashboard/invitaciones', label: 'Invitaciones', icon: '✉️' },
+  { path: '/dashboard/parametros', label: 'Parámetros', icon: '⚙️' },
 ];
 
 export default function DashboardLayout({ children }) {
   const { user, logout } = useAuth();
-  const isSupervisor = user?.role === 'supervisor';
-  const NAV_ITEMS = isSupervisor
-    ? ALL_NAV_ITEMS.filter(item => !item.adminOnly)
-    : ALL_NAV_ITEMS;
   const navigate = useNavigate();
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -41,15 +44,32 @@ export default function DashboardLayout({ children }) {
               {sidebarOpen && <span>{item.label}</span>}
             </button>
           ))}
+
+          {user?.role === 'admin' && (
+            <>
+              {sidebarOpen && <div style={styles.navDivider}>Administración</div>}
+              {ADMIN_ITEMS.map(item => (
+                <button
+                  key={item.path}
+                  onClick={() => navigate(item.path)}
+                  style={{
+                    ...styles.navItem,
+                    ...(location.pathname === item.path ? styles.navItemActive : {}),
+                  }}
+                >
+                  <span style={styles.navIcon}>{item.icon}</span>
+                  {sidebarOpen && <span>{item.label}</span>}
+                </button>
+              ))}
+            </>
+          )}
         </nav>
 
         <div style={styles.sidebarFooter}>
           {sidebarOpen && (
             <div style={styles.userInfo}>
               <div style={styles.userName}>{user?.name}</div>
-              <div style={styles.userRole}>
-                {isSupervisor ? `Supervisor - ${user.departmentName}` : user?.role}
-              </div>
+              <div style={styles.userRole}>{user?.role}</div>
             </div>
           )}
           <button onClick={logout} style={styles.logoutBtn}>
@@ -66,7 +86,7 @@ export default function DashboardLayout({ children }) {
             {sidebarOpen ? '◀' : '▶'}
           </button>
           <h2 style={styles.pageTitle}>
-            {NAV_ITEMS.find(n => n.path === location.pathname)?.label || 'Dashboard'}
+            {[...NAV_ITEMS, ...ADMIN_ITEMS].find(n => n.path === location.pathname)?.label || 'Dashboard'}
           </h2>
         </header>
 
@@ -192,6 +212,16 @@ const styles = {
     fontWeight: 600,
     color: '#1e293b',
     margin: 0,
+  },
+  navDivider: {
+    fontSize: '0.65rem',
+    textTransform: 'uppercase',
+    letterSpacing: '0.1em',
+    color: 'rgba(255,255,255,0.35)',
+    padding: '0.75rem 1rem 0.25rem',
+    fontWeight: 600,
+    borderTop: '1px solid rgba(255,255,255,0.08)',
+    marginTop: '0.5rem',
   },
   content: {
     padding: '1.5rem',

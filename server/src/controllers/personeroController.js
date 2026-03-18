@@ -1,5 +1,4 @@
 import Personero from '../models/Personero.js';
-import { config } from '../config/env.js';
 
 // POST /api/v1/personeros  (public registration)
 export async function createPersonero(req, res, next) {
@@ -7,7 +6,6 @@ export async function createPersonero(req, res, next) {
     const {
       dni, nombres, apellidoPaterno, apellidoMaterno,
       telefono, correo, region, provincia, distrito, ubigeo,
-      direccion, fechaNacimiento,
       grupoVotacion, referente, afiliado, experiencia,
     } = req.body;
 
@@ -28,8 +26,6 @@ export async function createPersonero(req, res, next) {
       provincia,
       distrito,
       ubigeo,
-      direccion,
-      fechaNacimiento,
       grupoVotacion,
       referente,
       afiliado: afiliado || false,
@@ -51,12 +47,8 @@ export async function getPersoneros(req, res, next) {
     } = req.query;
 
     const filter = {};
-    if (req.user.role === 'supervisor' && req.user.departmentName) {
-      filter.region = new RegExp(`^${req.user.departmentName}$`, 'i');
-    } else if (region) {
-      filter.region = new RegExp(region, 'i');
-    }
     if (status) filter.assignmentStatus = status;
+    if (region) filter.region = new RegExp(region, 'i');
     if (search) {
       filter.$or = [
         { dni: new RegExp(search, 'i') },
@@ -151,61 +143,10 @@ export async function updatePersonero(req, res, next) {
   }
 }
 
-// POST /api/v1/personeros/lookup-dni  (public - external API lookup)
-export async function lookupDni(req, res, next) {
-  try {
-    const { dni } = req.body;
-    if (!dni || !/^\d{8}$/.test(dni)) {
-      return res.status(400).json({ error: 'DNI must be 8 digits' });
-    }
-
-    if (!config.factilizaToken) {
-      return res.status(503).json({ error: 'DNI lookup service not configured' });
-    }
-
-    const response = await fetch(`https://api.factiliza.com/v1/dni/info/${dni}`, {
-      headers: { Authorization: `Bearer ${config.factilizaToken}` },
-    });
-
-    if (!response.ok) {
-      return res.status(502).json({ error: 'DNI lookup service unavailable' });
-    }
-
-    const result = await response.json();
-
-    if (!result.success || !result.data) {
-      return res.json({ found: false });
-    }
-
-    const d = result.data;
-    res.json({
-      found: true,
-      data: {
-        nombres: d.nombres || '',
-        apellidoPaterno: d.apellido_paterno || '',
-        apellidoMaterno: d.apellido_materno || '',
-        departamento: d.departamento || '',
-        provincia: d.provincia || '',
-        distrito: d.distrito || '',
-        direccion: d.direccion || '',
-        ubigeo: Array.isArray(d.ubigeo) ? d.ubigeo[2] || '' : '',
-        fechaNacimiento: d.fecha_nacimiento || '',
-      },
-    });
-  } catch (error) {
-    next(error);
-  }
-}
-
 // GET /api/v1/personeros/stats/summary
 export async function getPersoneroStats(req, res, next) {
   try {
-    const pipeline = [];
-    if (req.user.role === 'supervisor' && req.user.departmentName) {
-      pipeline.push({ $match: { region: { $regex: new RegExp(`^${req.user.departmentName}$`, 'i') } } });
-    }
     const stats = await Personero.aggregate([
-      ...pipeline,
       {
         $group: {
           _id: '$assignmentStatus',

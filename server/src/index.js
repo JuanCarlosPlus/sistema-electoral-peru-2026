@@ -12,6 +12,10 @@ import mesaRoutes from './routes/mesas.js';
 import localRoutes from './routes/locales.js';
 import coverageRoutes from './routes/coverage.js';
 import assignmentRoutes from './routes/assignments.js';
+import directivoRoutes from './routes/directivos.js';
+import cargoRoutes from './routes/cargos.js';
+import invitacionRoutes from './routes/invitaciones.js';
+import parametroRoutes from './routes/parametros.js';
 
 // Middleware
 import { errorHandler } from './middleware/errorHandler.js';
@@ -45,6 +49,10 @@ app.use('/api/v1/mesas', mesaRoutes);
 app.use('/api/v1/locales', localRoutes);
 app.use('/api/v1/coverage', coverageRoutes);
 app.use('/api/v1/assignments', assignmentRoutes);
+app.use('/api/v1/directivos', directivoRoutes);
+app.use('/api/v1/cargos', cargoRoutes);
+app.use('/api/v1/invitaciones', invitacionRoutes);
+app.use('/api/v1/parametros', parametroRoutes);
 
 // Serve static files in production
 if (config.nodeEnv === 'production') {

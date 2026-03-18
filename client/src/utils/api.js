@@ -53,7 +53,6 @@ export const coverageAPI = {
 export const personeroAPI = {
   create: (data) => api.post('/personeros', data),
   validateDni: (dni) => api.post('/personeros/validate-dni', { dni }),
-  lookupDni: (dni) => api.post('/personeros/lookup-dni', { dni }),
   list: (params) => api.get('/personeros', { params }),
   getByDni: (dni) => api.get(`/personeros/by-dni/${dni}`),
   stats: () => api.get('/personeros/stats/summary'),
@@ -79,4 +78,38 @@ export const assignmentAPI = {
   confirm: (mesa) => api.post(`/assignments/confirm/${mesa}`),
   unassign: (mesa) => api.post(`/assignments/unassign/${mesa}`),
   log: (params) => api.get('/assignments/log', { params }),
+};
+
+// Directivos
+export const directivoAPI = {
+  list: (params) => api.get('/directivos', { params }),
+  create: (data) => api.post('/directivos', data),
+  update: (id, data) => api.put(`/directivos/${id}`, data),
+  delete: (id) => api.delete(`/directivos/${id}`),
+};
+
+// Cargos
+export const cargoAPI = {
+  list: () => api.get('/cargos'),
+  create: (data) => api.post('/cargos', data),
+  update: (id, data) => api.put(`/cargos/${id}`, data),
+  delete: (id) => api.delete(`/cargos/${id}`),
+};
+
+// Invitaciones
+export const invitacionAPI = {
+  list: (params) => api.get('/invitaciones', { params }),
+  create: (data) => api.post('/invitaciones', data),
+  stats: () => api.get('/invitaciones/stats'),
+  check: (dni) => api.get(`/invitaciones/check/${dni}`),
+  marcarRegistrado: (dni) => api.put(`/invitaciones/marcar-registrado/${dni}`),
+};
+
+// Par\u00e1metros del sistema
+export const parametroAPI = {
+  list: () => api.get('/parametros'),
+  get: (clave) => api.get(`/parametros/${clave}`),
+  create: (data) => api.post('/parametros', data),
+  update: (clave, data) => api.put(`/parametros/${clave}`, data),
+  seed: () => api.post('/parametros/seed'),
 };

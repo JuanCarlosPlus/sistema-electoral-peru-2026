@@ -58,8 +58,8 @@ export default function ProvinceDetail() {
             <ProgressBar percent={dist.coveragePercent || 0} height={6} showLabel={false} />
             <div style={styles.cardStats}>
               <span>🗳️ {formatNumber(dist.totalMesas)}</span>
-              <span>👥 {dist.totalPersoneros || 0}</span>
-              <span>⚪ {Math.max(dist.totalMesas - (dist.totalPersoneros || 0), 0)} faltan</span>
+              <span>👤 {formatNumber(dist.totalElectores)}</span>
+              <span>⚪ {dist.mesasVacias}</span>
             </div>
           </button>
         ))}

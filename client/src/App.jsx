@@ -11,6 +11,10 @@ import DistrictDetail from './components/dashboard/DistrictDetail';
 import CoverageMapView from './components/map/CoverageMapView';
 import PersoneroList from './components/dashboard/PersoneroList';
 import AssignmentPanel from './components/dashboard/AssignmentPanel';
+import DirectivosView from './components/admin/DirectivosView';
+import CargosView from './components/admin/CargosView';
+import InvitacionesView from './components/admin/InvitacionesView';
+import ParametrosView from './components/admin/ParametrosView';
 import './App.css';
 
 function DashboardPage({ children }) {
@@ -37,6 +41,12 @@ function App() {
           <Route path="/dashboard/mapa" element={<DashboardPage><CoverageMapView /></DashboardPage>} />
           <Route path="/dashboard/personeros" element={<DashboardPage><PersoneroList /></DashboardPage>} />
           <Route path="/dashboard/asignaciones" element={<DashboardPage><AssignmentPanel /></DashboardPage>} />
+
+          {/* Admin routes */}
+          <Route path="/dashboard/directivos" element={<DashboardPage><DirectivosView /></DashboardPage>} />
+          <Route path="/dashboard/cargos" element={<DashboardPage><CargosView /></DashboardPage>} />
+          <Route path="/dashboard/invitaciones" element={<DashboardPage><InvitacionesView /></DashboardPage>} />
+          <Route path="/dashboard/parametros" element={<DashboardPage><ParametrosView /></DashboardPage>} />
 
           {/* Drill-down routes */}
           <Route path="/dashboard/departamento/:code" element={<DashboardPage><DepartmentDetail /></DashboardPage>} />

@@ -12,8 +12,6 @@ const personeroSchema = new mongoose.Schema({
   provincia:        { type: String, required: true },
   distrito:         { type: String, required: true },
   ubigeo:           { type: String, index: true },
-  direccion:        { type: String, default: '' },
-  fechaNacimiento:  { type: String, default: '' },
 
   grupoVotacion:    { type: String, required: true },
   referente:        { type: String, default: '' },

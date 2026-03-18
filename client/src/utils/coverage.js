@@ -1,18 +1,16 @@
 /**
  * Coverage color system:
- * Red (<30%), Amber (30-70%), Sky blue (>70%), Bright sky (100%)
+ * Red (<30%), Amber (30-70%), Green (>70%)
  */
 
 export function getCoverageColor(percent) {
-  if (percent >= 100) return '#0284c7'; // sky-600
-  if (percent >= 70) return '#0ea5e9'; // sky-500
+  if (percent >= 70) return '#22c55e'; // green-500
   if (percent >= 30) return '#f59e0b'; // amber-500
   return '#ef4444'; // red-500
 }
 
 export function getCoverageBgColor(percent) {
-  if (percent >= 100) return '#e0f2fe'; // sky-100
-  if (percent >= 70) return '#e0f2fe'; // sky-100
+  if (percent >= 70) return '#dcfce7'; // green-100
   if (percent >= 30) return '#fef3c7'; // amber-100
   return '#fee2e2'; // red-100
 }
@@ -24,8 +22,8 @@ export function getCoverageLabel(percent) {
 }
 
 export function getCoverageMapColor(percent) {
-  if (percent >= 100) return '#0369a1'; // sky-700
-  if (percent >= 70) return '#0ea5e9'; // sky-500
+  if (percent >= 90) return '#15803d'; // green-700
+  if (percent >= 70) return '#22c55e'; // green-500
   if (percent >= 50) return '#f59e0b'; // amber-500
   if (percent >= 30) return '#f97316'; // orange-500
   return '#ef4444'; // red-500

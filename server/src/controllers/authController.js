@@ -28,11 +28,9 @@ export async function login(req, res, next) {
       token,
       user: {
         id: user._id,
-        name: user.nombre,
+        name: user.name,
         email: user.email,
         role: user.role,
-        departmentCode: user.departmentCode || null,
-        departmentName: user.departmentName || null,
       },
     });
   } catch (error) {
@@ -47,11 +45,9 @@ export async function getMe(req, res, next) {
     res.json({
       user: {
         id: user._id,
-        name: user.nombre,
+        name: user.name,
         email: user.email,
         role: user.role,
-        departmentCode: user.departmentCode || null,
-        departmentName: user.departmentName || null,
       },
     });
   } catch (error) {
