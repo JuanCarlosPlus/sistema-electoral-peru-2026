@@ -10,6 +10,9 @@ import ProvinceDetail from './components/dashboard/ProvinceDetail';
 import DistrictDetail from './components/dashboard/DistrictDetail';
 import CoverageMapView from './components/map/CoverageMapView';
 import PersoneroList from './components/dashboard/PersoneroList';
+import ReservasView from './components/dashboard/ReservasView';
+import RegistroAsistidoView from './components/dashboard/RegistroAsistidoView';
+import AsignacionForzadaView from './components/dashboard/AsignacionForzadaView';
 import AssignmentPanel from './components/dashboard/AssignmentPanel';
 import DirectivosView from './components/admin/DirectivosView';
 import CargosView from './components/admin/CargosView';
@@ -17,12 +20,10 @@ import InvitacionesView from './components/admin/InvitacionesView';
 import ParametrosView from './components/admin/ParametrosView';
 import './App.css';
 
-function DashboardPage({ children }) {
+function Page({ children }) {
   return (
     <ProtectedRoute>
-      <DashboardLayout>
-        {children}
-      </DashboardLayout>
+      <DashboardLayout>{children}</DashboardLayout>
     </ProtectedRoute>
   );
 }
@@ -32,30 +33,32 @@ function App() {
     <AuthProvider>
       <BrowserRouter>
         <Routes>
-          {/* Public routes */}
-          <Route path="/login" element={<LoginForm />} />
+          {/* Publicas */}
+          <Route path="/login"    element={<LoginForm />} />
           <Route path="/registro" element={<RegistrationForm />} />
 
-          {/* Protected dashboard routes */}
-          <Route path="/dashboard" element={<DashboardPage><NationalSummary /></DashboardPage>} />
-          <Route path="/dashboard/mapa" element={<DashboardPage><CoverageMapView /></DashboardPage>} />
-          <Route path="/dashboard/personeros" element={<DashboardPage><PersoneroList /></DashboardPage>} />
-          <Route path="/dashboard/asignaciones" element={<DashboardPage><AssignmentPanel /></DashboardPage>} />
+          {/* Dashboard principal */}
+          <Route path="/dashboard"             element={<Page><NationalSummary /></Page>} />
+          <Route path="/dashboard/mapa"        element={<Page><CoverageMapView /></Page>} />
+          <Route path="/dashboard/personeros"  element={<Page><PersoneroList /></Page>} />
+          <Route path="/dashboard/reservas"    element={<Page><ReservasView /></Page>} />
+          <Route path="/dashboard/asignaciones"element={<Page><AssignmentPanel /></Page>} />
+          <Route path="/dashboard/asignacion-forzada" element={<Page><AsignacionForzadaView /></Page>} />
+          <Route path="/dashboard/registro-asistido"  element={<Page><RegistroAsistidoView /></Page>} />
 
-          {/* Admin routes */}
-          <Route path="/dashboard/directivos" element={<DashboardPage><DirectivosView /></DashboardPage>} />
-          <Route path="/dashboard/cargos" element={<DashboardPage><CargosView /></DashboardPage>} />
-          <Route path="/dashboard/invitaciones" element={<DashboardPage><InvitacionesView /></DashboardPage>} />
-          <Route path="/dashboard/parametros" element={<DashboardPage><ParametrosView /></DashboardPage>} />
+          {/* Administracion (solo admin) */}
+          <Route path="/dashboard/directivos"  element={<Page><DirectivosView /></Page>} />
+          <Route path="/dashboard/cargos"      element={<Page><CargosView /></Page>} />
+          <Route path="/dashboard/invitaciones"element={<Page><InvitacionesView /></Page>} />
+          <Route path="/dashboard/parametros"  element={<Page><ParametrosView /></Page>} />
 
-          {/* Drill-down routes */}
-          <Route path="/dashboard/departamento/:code" element={<DashboardPage><DepartmentDetail /></DashboardPage>} />
-          <Route path="/dashboard/provincia/:code" element={<DashboardPage><ProvinceDetail /></DashboardPage>} />
-          <Route path="/dashboard/distrito/:ubigeo" element={<DashboardPage><DistrictDetail /></DashboardPage>} />
+          {/* Drill-down geografico */}
+          <Route path="/dashboard/departamento/:code" element={<Page><DepartmentDetail /></Page>} />
+          <Route path="/dashboard/provincia/:code"    element={<Page><ProvinceDetail /></Page>} />
+          <Route path="/dashboard/distrito/:ubigeo"   element={<Page><DistrictDetail /></Page>} />
 
-          {/* Redirect root to dashboard */}
-          <Route path="/" element={<Navigate to="/dashboard" replace />} />
-          <Route path="*" element={<Navigate to="/dashboard" replace />} />
+          <Route path="/"  element={<Navigate to="/dashboard" replace />} />
+          <Route path="*"  element={<Navigate to="/dashboard" replace />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

@@ -27,11 +27,25 @@ const personeroSchema = new mongoose.Schema({
   assignedLocalId:  { type: String, default: null },
   assignedMesas:    [{ type: String }],
 
-  source:           { type: String, enum: ['import', 'registration'], default: 'registration' },
+  confirmacionReal: {
+    type: String,
+    enum: ['pendiente', 'confirmado', 'no_responde', 'cancelado'],
+    default: 'pendiente',
+    index: true,
+  },
+  fechaConfirmacion: { type: Date },
+  notas:            { type: String, default: '' },
+  registradoAsistido: { type: Boolean, default: false },
+  registradoPor:    { type: String, default: '' },
+  esForaneo:        { type: Boolean, default: false },
+
+  source:           { type: String, enum: ['import', 'registration', 'asistido'], default: 'registration' },
   active:           { type: Boolean, default: true },
 }, { timestamps: true });
 
 personeroSchema.index({ grupoVotacion: 1 });
 personeroSchema.index({ region: 1, provincia: 1, distrito: 1 });
+personeroSchema.index({ confirmacionReal: 1 });
+personeroSchema.index({ assignedLocalId: 1 });
 
 export default mongoose.model('Personero', personeroSchema);

@@ -1,6 +1,7 @@
 import {
   autoAssignAll,
   manualAssign,
+  forzarAsignacion,
   confirmMesa,
   unassignMesa,
 } from '../services/assignmentService.js';
@@ -10,10 +11,7 @@ import Assignment from '../models/Assignment.js';
 export async function autoAssign(req, res, next) {
   try {
     const stats = await autoAssignAll(req.user.id);
-    res.json({
-      message: 'Auto-assignment completed',
-      stats,
-    });
+    res.json({ message: 'Auto-asignación completada', stats });
   } catch (error) {
     next(error);
   }
@@ -24,11 +22,29 @@ export async function assign(req, res, next) {
   try {
     const { personeroId, mesa } = req.body;
     if (!personeroId || !mesa) {
-      return res.status(400).json({ error: 'personeroId and mesa are required' });
+      return res.status(400).json({ error: 'personeroId y mesa son requeridos' });
     }
-
     const result = await manualAssign(personeroId, mesa, req.user.id);
-    res.json({ message: 'Assignment successful', ...result });
+    res.json({ message: 'Asignación exitosa', ...result });
+  } catch (error) {
+    next(error);
+  }
+}
+
+// POST /api/v1/assignments/forzar
+// Asignación forzada por coordinador: sin restricciones geográficas,
+// puede desplazar al personero actual a reserva. Requiere motivo.
+export async function forzar(req, res, next) {
+  try {
+    const { personeroId, mesa, motivo } = req.body;
+    if (!personeroId || !mesa) {
+      return res.status(400).json({ error: 'personeroId y mesa son requeridos' });
+    }
+    if (!motivo || motivo.trim().length < 5) {
+      return res.status(400).json({ error: 'Se requiere un motivo válido para la asignación forzada' });
+    }
+    const result = await forzarAsignacion(personeroId, mesa, req.user.id, motivo);
+    res.json({ message: 'Asignación forzada exitosa', ...result });
   } catch (error) {
     next(error);
   }
@@ -38,7 +54,7 @@ export async function assign(req, res, next) {
 export async function confirm(req, res, next) {
   try {
     const result = await confirmMesa(req.params.mesa, req.user.id);
-    res.json({ message: 'Mesa confirmed', ...result });
+    res.json({ message: 'Mesa confirmada', ...result });
   } catch (error) {
     next(error);
   }
@@ -48,7 +64,7 @@ export async function confirm(req, res, next) {
 export async function unassign(req, res, next) {
   try {
     const result = await unassignMesa(req.params.mesa, req.user.id);
-    res.json({ message: 'Mesa unassigned', ...result });
+    res.json({ message: 'Mesa desasignada', ...result });
   } catch (error) {
     next(error);
   }
@@ -62,7 +78,6 @@ export async function getAssignmentLog(req, res, next) {
     if (action) filter.action = action;
 
     const skip = (parseInt(page) - 1) * parseInt(limit);
-
     const [logs, total] = await Promise.all([
       Assignment.find(filter)
         .populate('personeroId', 'dni nombres apellidoPaterno')
@@ -76,12 +91,7 @@ export async function getAssignmentLog(req, res, next) {
 
     res.json({
       logs,
-      pagination: {
-        page: parseInt(page),
-        limit: parseInt(limit),
-        total,
-        pages: Math.ceil(total / parseInt(limit)),
-      },
+      pagination: { page: parseInt(page), limit: parseInt(limit), total, pages: Math.ceil(total / parseInt(limit)) },
     });
   } catch (error) {
     next(error);
