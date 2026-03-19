@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bateria de Pruebas - Sistema Electoral 2026</title>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f0f2f5; color: #1e293b; }
+    @media print {
+      .no-print { display: none !important; }
+      .test-card { break-inside: avoid; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState, useEffect, useCallback } = React;
+
+    const STORAGE_KEY = 'pruebas_sistema_electoral_v2';
+
+    const TEST_SUITES = [
+      {
+        id: 'login',
+        title: '1. Login y Autenticacion',
+        icon: '\uD83D\uDD10',
+        priority: 'critica',
+        tests: [
+          {
+            id: 'login-01',
+            name: 'Login con username del partido',
+            steps: [
+              'Abrir http://192.64.87.241 (o localhost:5173)',
+              'En el campo "Usuario o correo electronico" escribir: administrador',
+              'Escribir la contrasena del usuario administrador del partido',
+              'Clic en "Ingresar"',
+            ],
+            expected: 'Se redirige al Dashboard. En la barra lateral se muestra el nombre del usuario y rol "admin".',
+          },
+          {
+            id: 'login-02',
+            name: 'Login con email (formato antiguo)',
+            steps: [
+              'Cerrar sesion',
+              'En el campo "Usuario o correo electronico" escribir un email valido registrado',
+              'Escribir la contrasena correspondiente',
+              'Clic en "Ingresar"',
+            ],
+            expected: 'Login exitoso. El sistema acepta tanto username como email.',
+          },
+          {
+            id: 'login-03',
+            name: 'Login con credenciales invalidas',
+            steps: [
+              'Intentar login con username "administrador" y contrasena incorrecta',
+            ],
+            expected: 'Mensaje de error: "Credenciales invalidas". No se permite el acceso.',
+          },
+          {
+            id: 'login-04',
+            name: 'Login con usuario "gestion"',
+            steps: [
+              'Login con username: gestion y su contrasena',
+            ],
+            expected: 'Login exitoso con rol "coordinator". Ve el menu completo del dashboard.',
+          },
+          {
+            id: 'login-05',
+            name: 'Login con usuario coordinador regional',
+            steps: [
+              'Login con username: coordinador_san_luis (u otro coordinador)',
+            ],
+            expected: 'Login exitoso con rol "supervisor". Solo ve las opciones NO marcadas como adminOnly (Dashboard, Mapa, Personeros, Invitaciones).',
+          },
+          {
+            id: 'login-06',
+            name: 'Campo de login es type="text"',
+            steps: [
+              'Inspeccionar el campo de usuario en el formulario de login',
+            ],
+            expected: 'El campo es type="text" (NO type="email"), permitiendo ingresar usernames sin @.',
+          },
+        ],
+      },
+      {
+        id: 'dashboard',
+        title: '2. Dashboard Principal',
+        icon: '\uD83D\uDCCA',
+        priority: 'critica',
+        tests: [
+          {
+            id: 'dash-01',
+            name: 'Carga de datos nacionales',
+            steps: [
+              'Login como administrador',
+              'Ir a Dashboard',
+            ],
+            expected: 'Se muestran las estadisticas nacionales: ~92,766 mesas totales, electores totales, personeros registrados (~2,031).',
+          },
+          {
+            id: 'dash-02',
+            name: 'Lista de departamentos',
+            steps: [
+              'En el Dashboard ver la lista/tabla de departamentos',
+            ],
+            expected: 'Se listan todos los departamentos del Peru (Lima, Arequipa, Cusco, etc.) con sus totales de mesas y electores.',
+          },
+          {
+            id: 'dash-03',
+            name: 'Datos correctos de Amazonas',
+            steps: [
+              'Buscar el departamento Amazonas en la lista',
+            ],
+            expected: 'Amazonas muestra 1,278 mesas y ~345,245 electores.',
+          },
+          {
+            id: 'dash-04',
+            name: 'Datos correctos de Lima',
+            steps: [
+              'Buscar Lima en la lista',
+            ],
+            expected: 'Lima muestra un numero alto de mesas (el mayor del pais) con sus electores correspondientes.',
+          },
+        ],
+      },
+      {
+        id: 'mapa',
+        title: '3. Mapa de Cobertura (Drill-down)',
+        icon: '\uD83D\uDDFA\uFE0F',
+        priority: 'critica',
+        tests: [
+          {
+            id: 'mapa-01',
+            name: 'Drill-down Departamento > Provincias',
+            steps: [
+              'Ir a Mapa Cobertura',
+              'Clic en un departamento (ej: Lima)',
+            ],
+            expected: 'Se despliegan las provincias del departamento seleccionado con sus mesas y electores.',
+          },
+          {
+            id: 'mapa-02',
+            name: 'Drill-down Provincia > Distritos',
+            steps: [
+              'Clic en una provincia (ej: Lima)',
+            ],
+            expected: 'Se despliegan los distritos con mesas y electores por distrito.',
+          },
+          {
+            id: 'mapa-03',
+            name: 'Drill-down Distrito > Locales de votacion',
+            steps: [
+              'Clic en un distrito',
+            ],
+            expected: 'Se muestran los locales de votacion (colegios, etc.) con nombre, direccion, total de mesas.',
+          },
+          {
+            id: 'mapa-04',
+            name: 'Drill-down Local > Mesas individuales',
+            steps: [
+              'Clic en un local de votacion',
+            ],
+            expected: 'Se listan las mesas individuales con su numero, electores, estado (vacia/asignada/confirmada).',
+          },
+          {
+            id: 'mapa-05',
+            name: 'Nombres de locales correctos',
+            steps: [
+              'Navegar hasta ver locales de votacion en cualquier distrito',
+            ],
+            expected: 'Los nombres de los locales son legibles (ej: "IE 18288 ISABEL LYNCH DE RUBIO") y las direcciones aparecen correctamente.',
+          },
+        ],
+      },
+      {
+        id: 'personeros',
+        title: '4. Gestion de Personeros',
+        icon: '\uD83D\uDC65',
+        priority: 'alta',
+        tests: [
+          {
+            id: 'pers-01',
+            name: 'Lista de personeros importados',
+            steps: [
+              'Ir a Personeros',
+            ],
+            expected: 'Se listan los ~2,031 personeros importados del partido. Se muestra DNI, nombre, telefono, region (nivel1).',
+          },
+          {
+            id: 'pers-02',
+            name: 'Buscar personero por DNI',
+            steps: [
+              'Usar el buscador e ingresar un DNI conocido del CSV de personeros',
+            ],
+            expected: 'Se filtra y muestra el personero con ese DNI.',
+          },
+          {
+            id: 'pers-03',
+            name: 'Buscar personero por nombre',
+            steps: [
+              'Buscar por nombre parcial',
+            ],
+            expected: 'Se filtran los personeros que coincidan.',
+          },
+          {
+            id: 'pers-04',
+            name: 'Registro de nuevo personero (publico)',
+            steps: [
+              'Ir a /registro (pagina publica)',
+              'Ingresar un DNI de 8 digitos (que no exista en el sistema)',
+              'Esperar consulta automatica a Factiliza',
+              'Completar campos: telefono, grupo de votacion, referente',
+              'Marcar afiliado y experiencia si aplica',
+              'Clic en "Registrarme como Personero"',
+            ],
+            expected: 'Registro exitoso. El personero aparece en la lista con estado "pendiente" y source "registration".',
+          },
+          {
+            id: 'pers-05',
+            name: 'DNI duplicado rechazado',
+            steps: [
+              'Intentar registrar un personero con un DNI que ya existe',
+            ],
+            expected: 'Mensaje de error "DNI already registered".',
+          },
+          {
+            id: 'pers-06',
+            name: 'Registro desde modal del Dashboard',
+            steps: [
+              'Login como admin',
+              'Ir a Dashboard o Personeros',
+              'Abrir modal "Nuevo Personero"',
+              'Completar los datos y registrar',
+            ],
+            expected: 'Personero creado exitosamente desde el modal.',
+          },
+          {
+            id: 'pers-07',
+            name: 'Campos nivel1/nivel2/nivel3 correctos',
+            steps: [
+              'Abrir un personero importado y verificar sus datos',
+            ],
+            expected: 'Los campos region/provincia/distrito muestran los datos de nivel1/nivel2/nivel3 del CSV original.',
+          },
+        ],
+      },
+      {
+        id: 'directivos',
+        title: '5. Directivos del Partido',
+        icon: '\uD83D\uDC54',
+        priority: 'alta',
+        tests: [
+          {
+            id: 'dir-01',
+            name: 'Acceso solo admin',
+            steps: [
+              'Login como supervisor (coordinador_san_luis)',
+              'Verificar que "Directivos" NO aparece en el menu lateral',
+            ],
+            expected: 'El menu "Directivos" no es visible para supervisores.',
+          },
+          {
+            id: 'dir-02',
+            name: 'Ver lista de directivos',
+            steps: [
+              'Login como admin',
+              'Ir a Directivos',
+            ],
+            expected: 'Se muestra la tabla de directivos (puede estar vacia si no se han registrado).',
+          },
+          {
+            id: 'dir-03',
+            name: 'Registrar nuevo directivo',
+            steps: [
+              'Clic en "+ Nuevo Directivo"',
+              'Ingresar DNI de 8 digitos',
+              'Clic en "Buscar" para consulta por DNI',
+              'Seleccionar un Cargo',
+              'Completar contrasena (minimo 6 caracteres)',
+              'El campo "Referido por" debe tener el DNI del admin logueado',
+              'Clic en "Registrar Directivo"',
+            ],
+            expected: 'Directivo registrado exitosamente. Aparece en la tabla con estado "Activo".',
+          },
+          {
+            id: 'dir-04',
+            name: 'Filtrar por cargo',
+            steps: [
+              'Seleccionar un cargo en el filtro dropdown',
+            ],
+            expected: 'Se filtran solo los directivos con ese cargo.',
+          },
+          {
+            id: 'dir-05',
+            name: 'Desactivar directivo',
+            steps: [
+              'Clic en "Desactivar" en un directivo',
+              'Confirmar la accion',
+            ],
+            expected: 'El directivo cambia a estado "Inactivo".',
+          },
+        ],
+      },
+      {
+        id: 'cargos',
+        title: '6. Cargos del Partido',
+        icon: '\uD83C\uDFDB\uFE0F',
+        priority: 'media',
+        tests: [
+          {
+            id: 'cargo-01',
+            name: 'Crear cargos por defecto',
+            steps: [
+              'Ir a Cargos',
+              'Clic en "Crear Cargos por Defecto"',
+            ],
+            expected: 'Se crean 6 cargos: Presidente, Secretario General, Coordinador General, Coordinador Regional, Coordinador Distrital, Personero. Se muestra alerta de confirmacion.',
+          },
+          {
+            id: 'cargo-02',
+            name: 'Ver tabla de cargos',
+            steps: [
+              'Verificar la tabla despues de crear los cargos',
+            ],
+            expected: 'Se muestran los 6 cargos con nivel jerarquico, nombre, y si puede registrar directivos.',
+          },
+          {
+            id: 'cargo-03',
+            name: 'Editar un cargo',
+            steps: [
+              'Clic en "Editar" en un cargo',
+              'Cambiar el nombre',
+              'Clic en "Guardar"',
+            ],
+            expected: 'El cargo se actualiza con el nuevo nombre.',
+          },
+          {
+            id: 'cargo-04',
+            name: 'Crear cargo personalizado',
+            steps: [
+              'Clic en "+ Nuevo Cargo"',
+              'Ingresar nombre, nivel, y si puede registrar',
+              'Guardar',
+            ],
+            expected: 'El nuevo cargo aparece en la tabla.',
+          },
+        ],
+      },
+      {
+        id: 'invitaciones',
+        title: '7. Invitaciones SMS',
+        icon: '\u2709\uFE0F',
+        priority: 'alta',
+        tests: [
+          {
+            id: 'inv-01',
+            name: 'Ver pantalla de invitaciones',
+            steps: [
+              'Ir a Invitaciones',
+            ],
+            expected: 'Se muestran las estadisticas (Total, Pendientes, Enviadas, Registradas, Hoy) y el formulario de nueva invitacion.',
+          },
+          {
+            id: 'inv-02',
+            name: 'Crear invitacion',
+            steps: [
+              'Ingresar DNI del invitado (8 digitos)',
+              'Clic en "Buscar" para autocompletar nombres',
+              'Ingresar telefono',
+              'Ingresar DNI del directivo que invita',
+              'Verificar preview del SMS',
+              'Clic en "Enviar Invitacion"',
+            ],
+            expected: 'Invitacion registrada. Aparece en la tabla con estado "pendiente". Las estadisticas se actualizan.',
+          },
+          {
+            id: 'inv-03',
+            name: 'Preview del SMS',
+            steps: [
+              'Al completar el formulario verificar que el preview del SMS muestra el nombre y datos del invitado',
+            ],
+            expected: 'El texto del SMS reemplaza {nombre}, {dni}, {telefono} con los datos del formulario.',
+          },
+          {
+            id: 'inv-04',
+            name: 'Historial de invitaciones',
+            steps: [
+              'Verificar la tabla inferior "Historial de Invitaciones"',
+            ],
+            expected: 'Se muestran las invitaciones con fecha, DNI, nombre, telefono, invitado por, y estado con badge de color.',
+          },
+          {
+            id: 'inv-05',
+            name: 'Visible para supervisores',
+            steps: [
+              'Login como supervisor (coordinador_san_luis)',
+              'Verificar que "Invitaciones" aparece en el menu',
+            ],
+            expected: 'Los supervisores SI pueden ver y usar Invitaciones.',
+          },
+        ],
+      },
+      {
+        id: 'parametros',
+        title: '8. Parametros del Sistema',
+        icon: '\u2699\uFE0F',
+        priority: 'media',
+        tests: [
+          {
+            id: 'param-01',
+            name: 'Crear parametros por defecto',
+            steps: [
+              'Ir a Parametros',
+              'Clic en "Seed Parametros" (si esta disponible)',
+            ],
+            expected: 'Se crean los parametros por defecto: sms_invitacion_texto y url_registro.',
+          },
+          {
+            id: 'param-02',
+            name: 'Editar texto SMS',
+            steps: [
+              'Buscar el parametro "sms_invitacion_texto"',
+              'Clic en "Editar"',
+              'Modificar el texto',
+              'Clic en "Guardar"',
+            ],
+            expected: 'El parametro se actualiza. Al ir a Invitaciones, el preview del SMS usa el nuevo texto.',
+          },
+          {
+            id: 'param-03',
+            name: 'Solo admin ve Parametros',
+            steps: [
+              'Login como supervisor',
+              'Verificar que "Parametros" NO aparece en el menu',
+            ],
+            expected: 'Solo usuarios admin ven la opcion Parametros.',
+          },
+        ],
+      },
+      {
+        id: 'asignaciones',
+        title: '9. Asignaciones de Mesas',
+        icon: '\uD83D\uDCCB',
+        priority: 'alta',
+        tests: [
+          {
+            id: 'asig-01',
+            name: 'Auto-asignacion',
+            steps: [
+              'Ir a Asignaciones',
+              'Clic en "Auto-asignar"',
+            ],
+            expected: 'El sistema asigna personeros a mesas basandose en su grupo de votacion. Se muestra resumen con asignados, reserva, y no encontrados.',
+          },
+          {
+            id: 'asig-02',
+            name: 'Verificar mesa asignada',
+            steps: [
+              'Despues de auto-asignar, ir al Mapa y navegar hasta un local',
+              'Buscar una mesa que tenga estado "asignada"',
+            ],
+            expected: 'La mesa muestra estado 1 (asignada) con el nombre del personero asignado.',
+          },
+          {
+            id: 'asig-03',
+            name: 'Confirmar mesa',
+            steps: [
+              'En una mesa asignada, confirmar la asignacion',
+            ],
+            expected: 'La mesa cambia a estado 2 (confirmada).',
+          },
+          {
+            id: 'asig-04',
+            name: 'Desasignar mesa',
+            steps: [
+              'Desasignar una mesa previamente asignada',
+            ],
+            expected: 'La mesa vuelve a estado 0 (vacia) y el personero vuelve a "pendiente".',
+          },
+        ],
+      },
+      {
+        id: 'datos',
+        title: '10. Integridad de Datos Importados',
+        icon: '\uD83D\uDDC3\uFE0F',
+        priority: 'critica',
+        tests: [
+          {
+            id: 'datos-01',
+            name: 'Total de mesas correcto',
+            steps: [
+              'Verificar en el Dashboard el total de mesas',
+            ],
+            expected: 'El sistema reporta 92,766 mesas (o cercano, excluyendo exterior).',
+          },
+          {
+            id: 'datos-02',
+            name: 'Total de personeros correcto',
+            steps: [
+              'Verificar en Personeros o Dashboard el total',
+            ],
+            expected: 'El sistema reporta 2,031 personeros.',
+          },
+          {
+            id: 'datos-03',
+            name: 'Departamentos completos',
+            steps: [
+              'En el mapa o dashboard, contar los departamentos listados',
+            ],
+            expected: 'Se listan los 25 departamentos del Peru + posibles regiones del exterior.',
+          },
+          {
+            id: 'datos-04',
+            name: 'Electores se suman correctamente',
+            steps: [
+              'Navegar a un departamento y sumar mentalmente las mesas de sus provincias',
+            ],
+            expected: 'La suma de electores por provincia coincide con el total del departamento.',
+          },
+          {
+            id: 'datos-05',
+            name: 'Nombres de locales con espacios',
+            steps: [
+              'Navegar hasta ver locales de votacion',
+            ],
+            expected: 'Los campos "ID LOCAL" y "NOMBRE LOCAL" se muestran correctamente (estos campos tienen espacios en la BD).',
+          },
+          {
+            id: 'datos-06',
+            name: 'DEPARTAMETO sin N (typo del partido)',
+            steps: [
+              'Verificar que los departamentos se muestran con nombres completos y correctos en el frontend',
+            ],
+            expected: 'A pesar de que el campo en la BD se llama DEPARTAMETO (sin N), el frontend muestra los nombres correctamente: "Amazonas", "Lima", etc.',
+          },
+        ],
+      },
+      {
+        id: 'seguridad',
+        title: '11. Seguridad y Permisos',
+        icon: '\uD83D\uDEE1\uFE0F',
+        priority: 'critica',
+        tests: [
+          {
+            id: 'seg-01',
+            name: 'Acceso sin token',
+            steps: [
+              'Cerrar sesion',
+              'Intentar acceder directamente a /dashboard',
+            ],
+            expected: 'Se redirige al login.',
+          },
+          {
+            id: 'seg-02',
+            name: 'API sin token retorna 401',
+            steps: [
+              'Desde el navegador o Postman: GET /api/v1/coverage/national sin header Authorization',
+            ],
+            expected: 'Respuesta 401: "No autorizado. Token requerido."',
+          },
+          {
+            id: 'seg-03',
+            name: 'Supervisor ve menu limitado',
+            steps: [
+              'Login como coordinador_san_luis',
+              'Verificar opciones del menu lateral',
+            ],
+            expected: 'Solo ve: Dashboard, Mapa Cobertura, Personeros, Invitaciones. NO ve: Asignaciones, Directivos, Cargos, Parametros.',
+          },
+          {
+            id: 'seg-04',
+            name: 'Supervisor solo ve su region',
+            steps: [
+              'Login como coordinador que tiene jurisdiccion asignada',
+              'Ir a Personeros',
+            ],
+            expected: 'Solo se muestran personeros de su region/jurisdiccion.',
+          },
+        ],
+      },
+      {
+        id: 'ui',
+        title: '12. Interfaz de Usuario',
+        icon: '\uD83C\uDFA8',
+        priority: 'baja',
+        tests: [
+          {
+            id: 'ui-01',
+            name: 'Sidebar se colapsa',
+            steps: [
+              'Clic en el boton de colapsar sidebar (flecha izquierda)',
+            ],
+            expected: 'La sidebar se reduce a solo iconos. El contenido principal se expande.',
+          },
+          {
+            id: 'ui-02',
+            name: 'Titulo de pagina se actualiza',
+            steps: [
+              'Navegar entre las diferentes secciones del menu',
+            ],
+            expected: 'El titulo en la barra superior cambia segun la seccion (Dashboard, Mapa Cobertura, Personeros, etc.)',
+          },
+          {
+            id: 'ui-03',
+            name: 'Cerrar sesion',
+            steps: [
+              'Clic en "Cerrar sesion" en la parte inferior de la sidebar',
+            ],
+            expected: 'Se cierra la sesion y se redirige al login. El token se elimina.',
+          },
+          {
+            id: 'ui-04',
+            name: 'Info del usuario en sidebar',
+            steps: [
+              'Verificar la parte inferior de la sidebar',
+            ],
+            expected: 'Se muestra el nombre del usuario y su rol.',
+          },
+        ],
+      },
+    ];
+
+    // ── Components ──
+
+    function App() {
+      const [results, setResults] = useState(() => {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+        } catch { return {}; }
+      });
+      const [activeSection, setActiveSection] = useState('login');
+      const [testerName, setTesterName] = useState(() => localStorage.getItem('tester_name') || '');
+      const [showSummary, setShowSummary] = useState(false);
+
+      useEffect(() => {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(results));
+      }, [results]);
+
+      useEffect(() => {
+        localStorage.setItem('tester_name', testerName);
+      }, [testerName]);
+
+      const setTestResult = useCallback((testId, status, notes) => {
+        setResults(prev => ({
+          ...prev,
+          [testId]: { status, notes: notes || '', timestamp: new Date().toISOString() },
+        }));
+      }, []);
+
+      const resetAll = () => {
+        if (confirm('Borrar TODOS los resultados de pruebas?')) {
+          setResults({});
+          localStorage.removeItem(STORAGE_KEY);
+        }
+      };
+
+      const totalTests = TEST_SUITES.reduce((sum, s) => sum + s.tests.length, 0);
+      const passCount = Object.values(results).filter(r => r.status === 'pass').length;
+      const failCount = Object.values(results).filter(r => r.status === 'fail').length;
+      const skipCount = Object.values(results).filter(r => r.status === 'skip').length;
+      const pendingCount = totalTests - passCount - failCount - skipCount;
+
+      const getSuiteStats = (suite) => {
+        const p = suite.tests.filter(t => results[t.id]?.status === 'pass').length;
+        const f = suite.tests.filter(t => results[t.id]?.status === 'fail').length;
+        const s = suite.tests.filter(t => results[t.id]?.status === 'skip').length;
+        return { pass: p, fail: f, skip: s, pending: suite.tests.length - p - f - s, total: suite.tests.length };
+      };
+
+      const activeSuite = TEST_SUITES.find(s => s.id === activeSection);
+
+      return (
+        <div style={{ display: 'flex', minHeight: '100vh' }}>
+          {/* Sidebar */}
+          <aside className="no-print" style={styles.sidebar}>
+            <div style={styles.sidebarHeader}>
+              <div style={{ fontSize: '1.2rem', fontWeight: 700 }}>{'\uD83E\uDDEA'} Pruebas</div>
+              <div style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.6)', marginTop: 2 }}>Sistema Electoral 2026</div>
+            </div>
+
+            <div style={{ padding: '0.75rem', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
+              <input
+                style={styles.testerInput}
+                placeholder="Nombre del tester..."
+                value={testerName}
+                onChange={e => setTesterName(e.target.value)}
+              />
+            </div>
+
+            <nav style={styles.nav}>
+              <button
+                style={{ ...styles.navItem, ...(showSummary ? styles.navItemActive : {}) }}
+                onClick={() => { setShowSummary(true); }}
+              >
+                {'\uD83D\uDCCB'} Resumen General
+              </button>
+              {TEST_SUITES.map(suite => {
+                const st = getSuiteStats(suite);
+                const isActive = activeSection === suite.id && !showSummary;
+                return (
+                  <button
+                    key={suite.id}
+                    style={{ ...styles.navItem, ...(isActive ? styles.navItemActive : {}) }}
+                    onClick={() => { setActiveSection(suite.id); setShowSummary(false); }}
+                  >
+                    <span>{suite.icon} {suite.title.replace(/^\d+\.\s*/, '')}</span>
+                    <span style={styles.navBadge}>
+                      {st.fail > 0 && <span style={{ color: '#f87171' }}>{st.fail}F </span>}
+                      <span style={{ color: st.pass === st.total ? '#4ade80' : 'rgba(255,255,255,0.5)' }}>
+                        {st.pass}/{st.total}
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+            </nav>
+
+            <div style={styles.sidebarFooter}>
+              <div style={styles.progressBar}>
+                <div style={{ ...styles.progressFill, width: `${(passCount/totalTests)*100}%`, background: '#22c55e' }} />
+                <div style={{ ...styles.progressFill, width: `${(failCount/totalTests)*100}%`, background: '#ef4444' }} />
+                <div style={{ ...styles.progressFill, width: `${(skipCount/totalTests)*100}%`, background: '#f59e0b' }} />
+              </div>
+              <div style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.6)', marginTop: 4 }}>
+                {passCount}P {failCount}F {skipCount}S / {totalTests} total
+              </div>
+              <button onClick={resetAll} style={styles.resetBtn}>Reiniciar todo</button>
+            </div>
+          </aside>
+
+          {/* Main */}
+          <main style={styles.main}>
+            <header style={styles.topBar}>
+              <h1 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#1e293b', margin: 0 }}>
+                {showSummary ? '\uD83D\uDCCB Resumen General' : activeSuite ? `${activeSuite.icon} ${activeSuite.title}` : ''}
+              </h1>
+              <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>
+                {testerName && `Tester: ${testerName} | `}
+                {new Date().toLocaleDateString('es-PE')}
+              </div>
+            </header>
+
+            <div style={styles.content}>
+              {showSummary ? (
+                <SummaryView suites={TEST_SUITES} results={results} stats={{ totalTests, passCount, failCount, skipCount, pendingCount }} getSuiteStats={getSuiteStats} />
+              ) : activeSuite ? (
+                <SuiteView suite={activeSuite} results={results} setTestResult={setTestResult} />
+              ) : null}
+            </div>
+          </main>
+        </div>
+      );
+    }
+
+    function SummaryView({ suites, results, stats, getSuiteStats }) {
+      const pct = stats.totalTests > 0 ? ((stats.passCount / stats.totalTests) * 100).toFixed(1) : 0;
+
+      return (
+        <div>
+          {/* Stats cards */}
+          <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
+            {[
+              { label: 'Total', value: stats.totalTests, color: '#1e293b', bg: '#f1f5f9' },
+              { label: 'Pasaron', value: stats.passCount, color: '#16a34a', bg: '#f0fdf4' },
+              { label: 'Fallaron', value: stats.failCount, color: '#dc2626', bg: '#fef2f2' },
+              { label: 'Omitidas', value: stats.skipCount, color: '#d97706', bg: '#fefce8' },
+              { label: 'Pendientes', value: stats.pendingCount, color: '#6366f1', bg: '#eef2ff' },
+              { label: '% Completado', value: `${pct}%`, color: '#0891b2', bg: '#ecfeff' },
+            ].map(s => (
+              <div key={s.label} style={{ background: s.bg, borderRadius: 10, padding: '1rem 1.5rem', minWidth: 120, textAlign: 'center', border: '1px solid #e2e8f0' }}>
+                <div style={{ fontSize: '1.75rem', fontWeight: 700, color: s.color }}>{s.value}</div>
+                <div style={{ fontSize: '0.75rem', color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{s.label}</div>
+              </div>
+            ))}
+          </div>
+
+          {/* Suite summary table */}
+          <div style={{ background: '#fff', borderRadius: 10, border: '1px solid #e2e8f0', overflow: 'hidden' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
+              <thead>
+                <tr style={{ background: '#f8fafc' }}>
+                  <th style={styles.th}>Suite</th>
+                  <th style={styles.th}>Prioridad</th>
+                  <th style={{ ...styles.th, textAlign: 'center' }}>Total</th>
+                  <th style={{ ...styles.th, textAlign: 'center' }}>Pass</th>
+                  <th style={{ ...styles.th, textAlign: 'center' }}>Fail</th>
+                  <th style={{ ...styles.th, textAlign: 'center' }}>Skip</th>
+                  <th style={{ ...styles.th, textAlign: 'center' }}>Pendiente</th>
+                  <th style={{ ...styles.th, textAlign: 'center' }}>%</th>
+                </tr>
+              </thead>
+              <tbody>
+                {suites.map(suite => {
+                  const st = getSuiteStats(suite);
+                  const pct = st.total > 0 ? ((st.pass / st.total) * 100).toFixed(0) : 0;
+                  const prioColors = { critica: '#dc2626', alta: '#f59e0b', media: '#3b82f6', baja: '#94a3b8' };
+                  return (
+                    <tr key={suite.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                      <td style={styles.td}>{suite.icon} {suite.title}</td>
+                      <td style={styles.td}>
+                        <span style={{ background: prioColors[suite.priority]+'22', color: prioColors[suite.priority], padding: '2px 8px', borderRadius: 10, fontSize: '0.7rem', fontWeight: 600, textTransform: 'uppercase' }}>
+                          {suite.priority}
+                        </span>
+                      </td>
+                      <td style={{ ...styles.td, textAlign: 'center', fontWeight: 600 }}>{st.total}</td>
+                      <td style={{ ...styles.td, textAlign: 'center', color: '#16a34a', fontWeight: 600 }}>{st.pass || '-'}</td>
+                      <td style={{ ...styles.td, textAlign: 'center', color: '#dc2626', fontWeight: 600 }}>{st.fail || '-'}</td>
+                      <td style={{ ...styles.td, textAlign: 'center', color: '#d97706' }}>{st.skip || '-'}</td>
+                      <td style={{ ...styles.td, textAlign: 'center', color: '#6366f1' }}>{st.pending || '-'}</td>
+                      <td style={{ ...styles.td, textAlign: 'center' }}>
+                        <span style={{ fontWeight: 600, color: pct >= 100 ? '#16a34a' : pct > 0 ? '#f59e0b' : '#94a3b8' }}>{pct}%</span>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Failed tests */}
+          {Object.entries(results).filter(([,r]) => r.status === 'fail').length > 0 && (
+            <div style={{ marginTop: '1.5rem' }}>
+              <h3 style={{ fontSize: '1rem', color: '#dc2626', marginBottom: '0.75rem' }}>{'\u274C'} Pruebas Fallidas</h3>
+              {Object.entries(results).filter(([,r]) => r.status === 'fail').map(([id, r]) => {
+                const test = suites.flatMap(s => s.tests).find(t => t.id === id);
+                return test ? (
+                  <div key={id} style={{ background: '#fef2f2', border: '1px solid #fecaca', borderRadius: 8, padding: '0.75rem', marginBottom: '0.5rem' }}>
+                    <div style={{ fontWeight: 600, fontSize: '0.85rem' }}>{test.name}</div>
+                    {r.notes && <div style={{ fontSize: '0.8rem', color: '#b91c1c', marginTop: 4 }}>Nota: {r.notes}</div>}
+                  </div>
+                ) : null;
+              })}
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    function SuiteView({ suite, results, setTestResult }) {
+      return (
+        <div>
+          <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
+            {(() => {
+              const prioColors = { critica: '#dc2626', alta: '#f59e0b', media: '#3b82f6', baja: '#94a3b8' };
+              return (
+                <span style={{ background: prioColors[suite.priority]+'18', color: prioColors[suite.priority], padding: '4px 12px', borderRadius: 20, fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', border: `1px solid ${prioColors[suite.priority]}44` }}>
+                  Prioridad {suite.priority}
+                </span>
+              );
+            })()}
+            <span style={{ background: '#f1f5f9', color: '#64748b', padding: '4px 12px', borderRadius: 20, fontSize: '0.75rem' }}>
+              {suite.tests.length} pruebas
+            </span>
+          </div>
+
+          {suite.tests.map(test => (
+            <TestCard key={test.id} test={test} result={results[test.id]} setTestResult={setTestResult} />
+          ))}
+        </div>
+      );
+    }
+
+    function TestCard({ test, result, setTestResult }) {
+      const [notes, setNotes] = useState(result?.notes || '');
+      const [expanded, setExpanded] = useState(!result);
+
+      const statusColors = {
+        pass: { bg: '#f0fdf4', border: '#bbf7d0', icon: '\u2705' },
+        fail: { bg: '#fef2f2', border: '#fecaca', icon: '\u274C' },
+        skip: { bg: '#fefce8', border: '#fef08a', icon: '\u23ED\uFE0F' },
+      };
+
+      const sc = result ? statusColors[result.status] : { bg: '#fff', border: '#e2e8f0', icon: '\u23F3' };
+
+      return (
+        <div className="test-card" style={{ background: sc.bg, border: `1px solid ${sc.border}`, borderRadius: 10, padding: '1rem', marginBottom: '0.75rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer' }} onClick={() => setExpanded(!expanded)}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <span style={{ fontSize: '1.1rem' }}>{sc.icon}</span>
+              <span style={{ fontWeight: 600, fontSize: '0.9rem' }}>{test.id.toUpperCase()}: {test.name}</span>
+            </div>
+            <span style={{ fontSize: '0.8rem', color: '#94a3b8' }}>{expanded ? '\u25B2' : '\u25BC'}</span>
+          </div>
+
+          {expanded && (
+            <div style={{ marginTop: '0.75rem' }}>
+              <div style={{ marginBottom: '0.75rem' }}>
+                <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#475569', textTransform: 'uppercase', marginBottom: 4 }}>Pasos:</div>
+                <ol style={{ paddingLeft: '1.25rem', fontSize: '0.85rem', color: '#334155', lineHeight: 1.6 }}>
+                  {test.steps.map((step, i) => (
+                    <li key={i}>{step}</li>
+                  ))}
+                </ol>
+              </div>
+
+              <div style={{ background: 'rgba(0,0,0,0.04)', borderRadius: 6, padding: '0.6rem 0.75rem', marginBottom: '0.75rem' }}>
+                <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#475569', textTransform: 'uppercase', marginBottom: 2 }}>Resultado esperado:</div>
+                <div style={{ fontSize: '0.85rem', color: '#1e293b' }}>{test.expected}</div>
+              </div>
+
+              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
+                <button style={{ ...styles.resultBtn, background: '#16a34a', color: '#fff', ...(result?.status === 'pass' ? { outline: '3px solid #16a34a44' } : {}) }}
+                  onClick={() => setTestResult(test.id, 'pass', notes)}>
+                  {'\u2705'} PASO
+                </button>
+                <button style={{ ...styles.resultBtn, background: '#dc2626', color: '#fff', ...(result?.status === 'fail' ? { outline: '3px solid #dc262644' } : {}) }}
+                  onClick={() => setTestResult(test.id, 'fail', notes)}>
+                  {'\u274C'} FALLO
+                </button>
+                <button style={{ ...styles.resultBtn, background: '#f59e0b', color: '#fff', ...(result?.status === 'skip' ? { outline: '3px solid #f59e0b44' } : {}) }}
+                  onClick={() => setTestResult(test.id, 'skip', notes)}>
+                  {'\u23ED\uFE0F'} OMITIR
+                </button>
+                <input
+                  style={{ flex: 1, minWidth: 200, padding: '0.4rem 0.6rem', border: '1px solid #cbd5e1', borderRadius: 6, fontSize: '0.8rem' }}
+                  placeholder="Notas / observaciones..."
+                  value={notes}
+                  onChange={e => { setNotes(e.target.value); if (result) setTestResult(test.id, result.status, e.target.value); }}
+                />
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    const styles = {
+      sidebar: {
+        width: 280, background: 'linear-gradient(180deg, #1e293b 0%, #0f172a 100%)', color: '#fff',
+        display: 'flex', flexDirection: 'column', position: 'fixed', top: 0, left: 0, bottom: 0, overflowY: 'auto', zIndex: 100,
+      },
+      sidebarHeader: { padding: '1rem', borderBottom: '1px solid rgba(255,255,255,0.1)' },
+      testerInput: { width: '100%', padding: '0.4rem 0.6rem', borderRadius: 6, border: '1px solid rgba(255,255,255,0.2)', background: 'rgba(255,255,255,0.1)', color: '#fff', fontSize: '0.8rem', outline: 'none' },
+      nav: { flex: 1, padding: '0.5rem', display: 'flex', flexDirection: 'column', gap: 2 },
+      navItem: {
+        display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem',
+        padding: '0.5rem 0.75rem', background: 'transparent', border: 'none', color: 'rgba(255,255,255,0.7)',
+        cursor: 'pointer', borderRadius: 6, fontSize: '0.78rem', textAlign: 'left', whiteSpace: 'nowrap', transition: 'all 0.15s',
+      },
+      navItemActive: { background: 'rgba(255,255,255,0.15)', color: '#fff', fontWeight: 600 },
+      navBadge: { fontSize: '0.7rem', fontFamily: 'monospace' },
+      sidebarFooter: { padding: '0.75rem', borderTop: '1px solid rgba(255,255,255,0.1)' },
+      progressBar: { height: 6, background: 'rgba(255,255,255,0.1)', borderRadius: 3, display: 'flex', overflow: 'hidden' },
+      progressFill: { height: '100%', transition: 'width 0.3s' },
+      resetBtn: { marginTop: 8, width: '100%', padding: '0.4rem', background: 'rgba(239,68,68,0.2)', color: '#fca5a5', border: 'none', borderRadius: 6, cursor: 'pointer', fontSize: '0.75rem' },
+      main: { marginLeft: 280, flex: 1, minHeight: '100vh', background: '#f0f2f5' },
+      topBar: { background: '#fff', padding: '0.75rem 1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #e2e8f0', position: 'sticky', top: 0, zIndex: 50 },
+      content: { padding: '1.5rem' },
+      th: { padding: '0.6rem 0.75rem', borderBottom: '2px solid #e2e8f0', fontWeight: 600, color: '#475569', fontSize: '0.75rem', textTransform: 'uppercase', textAlign: 'left' },
+      td: { padding: '0.55rem 0.75rem', borderBottom: '1px solid #f1f5f9', color: '#334155' },
+      resultBtn: { padding: '0.4rem 0.75rem', border: 'none', borderRadius: 6, cursor: 'pointer', fontSize: '0.78rem', fontWeight: 600, whiteSpace: 'nowrap' },
+    };
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>

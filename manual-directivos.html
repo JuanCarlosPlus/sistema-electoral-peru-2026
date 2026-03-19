@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual de Usuario — Gestión de Directivos y Cargos </title>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #f1f5f9; color: #1e293b; }
+    #root { display: flex; min-height: 100vh; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    @media print {
+      #root { display: block; }
+      .sidebar { display: none !important; }
+      .main-content { margin-left: 0 !important; }
+      .step-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    /* ───────── Data ───────── */
+    const SECTIONS = [
+      { id: 'intro', icon: '📖', title: 'Introducción' },
+      { id: 'parametros', icon: '⚙️', title: 'Parámetros del Sistema' },
+      { id: 'cargos', icon: '🏛️', title: 'Cargos del Partido' },
+      { id: 'directivos', icon: '👔', title: 'Directivos del Partido' },
+      { id: 'invitaciones', icon: '✉️', title: 'Invitaciones' },
+      { id: 'flujo', icon: '🔄', title: 'Flujo de Trabajo' },
+      { id: 'faq', icon: '❓', title: 'Preguntas Frecuentes' },
+    ];
+
+    const CARGOS_DEFAULT = [
+      { nivel: 1, nombre: 'Presidente del Partido', registra: true },
+      { nivel: 2, nombre: 'Secretario General', registra: true },
+      { nivel: 3, nombre: 'Coordinador General', registra: true },
+      { nivel: 4, nombre: 'Coordinador Regional', registra: true },
+      { nivel: 5, nombre: 'Coordinador Distrital', registra: true },
+      { nivel: 6, nombre: 'Coordinador de Centro de Votación', registra: true },
+    ];
+
+    const FAQ_ITEMS = [
+      {
+        q: '¿Quién puede registrar directivos?',
+        a: 'Solo los directivos cuyo cargo tenga la opción "Puede Registrar" habilitada. Por defecto, los 6 cargos iniciales tienen esta capacidad. El admin del sistema también puede registrar directivos.',
+      },
+      {
+        q: '¿Qué es el campo "Referido por"?',
+        a: 'Es el DNI del directivo que realizó el registro. Se graba automáticamente para mantener la trazabilidad de quién invitó a quién. Esto crea la cadena jerárquica del partido.',
+      },
+      {
+        q: '¿Se envía el SMS automáticamente?',
+        a: 'Actualmente la invitación queda registrada con estado "Pendiente". La integración con un proveedor SMS (Twilio, AWS SNS, etc.) se habilitará próximamente. El texto del mensaje ya se genera y se puede previsualizar.',
+      },
+      {
+        q: '¿Puedo crear cargos adicionales?',
+        a: 'Sí. Desde la vista de Cargos, use el botón "+ Nuevo Cargo". Defina el nombre, nivel jerárquico (1 = más alto) y si puede registrar otros directivos.',
+      },
+      {
+        q: '¿Qué pasa si desactivo un cargo?',
+        a: 'Los directivos que tenían ese cargo seguirán registrados pero el cargo ya no aparecerá disponible para nuevos registros. Es un "borrado suave" (soft delete).',
+      },
+      {
+        q: '¿Puedo editar el texto del SMS?',
+        a: 'Sí. Vaya a Parámetros del Sistema, busque el parámetro "sms_invitacion_texto" y haga clic en "Editar". Puede usar las variables {nombre}, {dni} y {telefono} en el texto.',
+      },
+      {
+        q: '¿Cómo registro al primer Presidente?',
+        a: 'El primer Presidente del Partido se registra desde la cuenta de administrador del sistema (login con email). Una vez registrado, el Presidente puede registrar al Secretario General y así sucesivamente.',
+      },
+    ];
+
+    /* ───────── Components ───────── */
+
+    function Sidebar({ active, onSelect }) {
+      return (
+        <div className="sidebar" style={styles.sidebar}>
+          <div style={styles.sidebarHeader}>
+            <div style={styles.logoIcon}>🗳️</div>
+            <div>
+              <div style={styles.logoTitle}>Manual de Usuario</div>
+              <div style={styles.logoSub}>Gestión de Directivos</div>
+            </div>
+          </div>
+          <nav style={styles.nav}>
+            {SECTIONS.map(s => (
+              <button
+                key={s.id}
+                onClick={() => onSelect(s.id)}
+                style={{
+                  ...styles.navBtn,
+                  ...(active === s.id ? styles.navBtnActive : {}),
+                }}
+              >
+                <span style={styles.navIcon}>{s.icon}</span>
+                <span>{s.title}</span>
+              </button>
+            ))}
+          </nav>
+          <div style={styles.sidebarFooter}>
+            <div style={styles.version}>Sistema Electoral 2026</div>
+            <div style={styles.version}>v2.1 — Marzo 2026</div>
+          </div>
+        </div>
+      );
+    }
+
+    function StepCard({ number, title, children, color = '#2563eb' }) {
+      return (
+        <div className="step-card" style={styles.stepCard}>
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem' }}>
+            <div style={{ ...styles.stepNum, background: color }}>{number}</div>
+            <div style={{ flex: 1 }}>
+              <h4 style={styles.stepTitle}>{title}</h4>
+              <div style={styles.stepBody}>{children}</div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function InfoBox({ type = 'info', children }) {
+      const cfg = {
+        info: { bg: '#eff6ff', border: '#bfdbfe', color: '#1e40af', icon: 'ℹ️' },
+        warning: { bg: '#fffbeb', border: '#fde68a', color: '#92400e', icon: '⚠️' },
+        success: { bg: '#f0fdf4', border: '#bbf7d0', color: '#166534', icon: '✅' },
+        tip: { bg: '#faf5ff', border: '#e9d5ff', color: '#6b21a8', icon: '💡' },
+      }[type];
+      return (
+        <div style={{ ...styles.infoBox, background: cfg.bg, borderColor: cfg.border, color: cfg.color }}>
+          <span style={{ fontSize: '1.1rem' }}>{cfg.icon}</span>
+          <div>{children}</div>
+        </div>
+      );
+    }
+
+    function ScreenMock({ title, children }) {
+      return (
+        <div style={styles.screenMock}>
+          <div style={styles.screenBar}>
+            <div style={styles.dots}>
+              <span style={{ ...styles.dot, background: '#ef4444' }} />
+              <span style={{ ...styles.dot, background: '#f59e0b' }} />
+              <span style={{ ...styles.dot, background: '#22c55e' }} />
+            </div>
+            <span style={styles.screenTitle}>{title}</span>
+          </div>
+          <div style={styles.screenBody}>{children}</div>
+        </div>
+      );
+    }
+
+    function FaqItem({ q, a }) {
+      const [open, setOpen] = useState(false);
+      return (
+        <div style={styles.faqItem}>
+          <button onClick={() => setOpen(!open)} style={styles.faqQ}>
+            <span>{open ? '▾' : '▸'} {q}</span>
+          </button>
+          {open && <div style={styles.faqA}>{a}</div>}
+        </div>
+      );
+    }
+
+    function Badge({ children, bg, color }) {
+      return <span style={{ ...styles.badge, background: bg, color }}>{children}</span>;
+    }
+
+    /* ───────── Sections ───────── */
+
+    function IntroSection() {
+      return (
+        <div>
+          <h2 style={styles.sectionTitle}>📖 Introducción</h2>
+          <p style={styles.p}>
+            Este módulo permite gestionar la <strong>estructura jerárquica del partido</strong> para las Elecciones 2026.
+            Incluye cuatro nuevas funcionalidades integradas al sistema:
+          </p>
+
+          <div style={styles.featureGrid}>
+            {[
+              { icon: '⚙️', title: 'Parámetros', desc: 'Configuración del sistema, como el texto del SMS de invitación' },
+              { icon: '🏛️', title: 'Cargos', desc: 'Posiciones del partido con jerarquía y permisos de registro' },
+              { icon: '👔', title: 'Directivos', desc: 'Registro de miembros del partido en cadena jerárquica' },
+              { icon: '✉️', title: 'Invitaciones', desc: 'Envío de invitaciones por SMS a potenciales personeros' },
+            ].map(f => (
+              <div key={f.title} style={styles.featureCard}>
+                <div style={styles.featureIcon}>{f.icon}</div>
+                <h4 style={styles.featureTitle}>{f.title}</h4>
+                <p style={styles.featureDesc}>{f.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <InfoBox type="info">
+            Estas vistas están disponibles en el <strong>menú lateral izquierdo</strong> del dashboard.
+            Las opciones de Cargos, Directivos y Parámetros solo son visibles para usuarios con rol <strong>admin</strong>.
+            La vista de Invitaciones es accesible para todos los usuarios autenticados.
+          </InfoBox>
+
+          <h3 style={styles.h3}>Cadena de Registro</h3>
+          <div style={styles.chainWrap}>
+            {['Presidente', 'Secretario General', 'Coord. General', 'Coord. Regional', 'Coord. Distrital', 'Coord. Centro de Votación'].map((c, i, arr) => (
+              <React.Fragment key={c}>
+                <div style={styles.chainNode}>
+                  <div style={styles.chainLevel}>{i + 1}</div>
+                  <div style={styles.chainName}>{c}</div>
+                </div>
+                {i < arr.length - 1 && <div style={styles.chainArrow}>→</div>}
+              </React.Fragment>
+            ))}
+          </div>
+          <p style={styles.p}>
+            Cada nivel puede registrar al siguiente. El campo <strong>"Referido por"</strong> almacena
+            el DNI del directivo que realizó la inscripción, creando trazabilidad completa.
+          </p>
+        </div>
+      );
+    }
+
+    function ParametrosSection() {
+      return (
+        <div>
+          <h2 style={styles.sectionTitle}>⚙️ Parámetros del Sistema</h2>
+          <p style={styles.p}>
+            Los parámetros permiten configurar valores del sistema sin modificar código.
+            El primer y más importante parámetro es el <strong>texto del SMS de invitación</strong>.
+          </p>
+
+          <h3 style={styles.h3}>Acceder a Parámetros</h3>
+          <StepCard number="1" title="Navegar a la vista">
+            En el menú lateral, haga clic en <strong>⚙️ Parámetros</strong>.
+            Solo visible para usuarios con rol <strong>admin</strong>.
+          </StepCard>
+
+          <StepCard number="2" title="Crear parámetros por defecto" color="#f59e0b">
+            Si es la primera vez, haga clic en el botón amarillo <strong>"Crear Parámetros por Defecto"</strong>.
+            Esto creará automáticamente:
+            <ul style={styles.ul}>
+              <li><code style={styles.code}>sms_invitacion_texto</code> — Texto del SMS con variables</li>
+              <li><code style={styles.code}>url_registro</code> — URL pública de registro de personeros</li>
+            </ul>
+          </StepCard>
+
+          <StepCard number="3" title="Editar un parámetro" color="#16a34a">
+            Haga clic en el botón azul <strong>"Editar"</strong> junto al valor del parámetro.
+            Modifique el texto y presione <strong>"Guardar"</strong>.
+          </StepCard>
+
+          <h3 style={styles.h3}>Variables disponibles en el SMS</h3>
+          <ScreenMock title="Parámetros del Sistema">
+            <div style={{ padding: '1rem' }}>
+              <div style={{ fontFamily: 'monospace', fontSize: '0.85rem', background: '#f8fafc', padding: '0.75rem', borderRadius: '6px', lineHeight: 1.6 }}>
+                <span style={{ color: '#1e40af', fontWeight: 600 }}>sms_invitacion_texto</span>
+                <br />
+                <span style={{ color: '#475569' }}>
+                  Hola <span style={{ background: '#dbeafe', padding: '0 4px', borderRadius: '3px' }}>{'{nombre}'}</span>,
+                  estás invitado(a) a ser personero del partido para las Elecciones 2026.
+                  Regístrate en: https://peru-electoral.com/registro
+                </span>
+              </div>
+            </div>
+          </ScreenMock>
+
+          <div style={{ marginTop: '1rem' }}>
+            <table style={styles.table}>
+              <thead>
+                <tr>
+                  <th style={styles.th}>Variable</th>
+                  <th style={styles.th}>Se reemplaza por</th>
+                  <th style={styles.th}>Ejemplo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td style={styles.td}><code style={styles.code}>{'{nombre}'}</code></td><td style={styles.td}>Nombre completo del invitado</td><td style={styles.td}>Juan Pérez García</td></tr>
+                <tr><td style={styles.td}><code style={styles.code}>{'{dni}'}</code></td><td style={styles.td}>DNI del invitado</td><td style={styles.td}>12345678</td></tr>
+                <tr><td style={styles.td}><code style={styles.code}>{'{telefono}'}</code></td><td style={styles.td}>Teléfono del invitado</td><td style={styles.td}>999888777</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <InfoBox type="tip">
+            Puede crear parámetros adicionales con el botón <strong>"+ Nuevo Parámetro"</strong>.
+            Cada parámetro tiene: clave (identificador único), valor, descripción y tipo (texto, número o boolean).
+          </InfoBox>
+        </div>
+      );
+    }
+
+    function CargosSection() {
+      return (
+        <div>
+          <h2 style={styles.sectionTitle}>🏛️ Cargos del Partido</h2>
+          <p style={styles.p}>
+            Los cargos definen la <strong>estructura jerárquica</strong> del partido.
+            Cada cargo tiene un nivel (1 = más alto) y un indicador de si puede registrar otros directivos.
+          </p>
+
+          <h3 style={styles.h3}>Cargos por defecto</h3>
+          <div style={{ overflowX: 'auto' }}>
+            <table style={styles.table}>
+              <thead>
+                <tr>
+                  <th style={styles.th}>Nivel</th>
+                  <th style={styles.th}>Nombre del Cargo</th>
+                  <th style={{ ...styles.th, textAlign: 'center' }}>Puede Registrar</th>
+                </tr>
+              </thead>
+              <tbody>
+                {CARGOS_DEFAULT.map(c => (
+                  <tr key={c.nivel}>
+                    <td style={{ ...styles.td, textAlign: 'center', fontWeight: 700 }}>{c.nivel}</td>
+                    <td style={styles.td}>{c.nombre}</td>
+                    <td style={{ ...styles.td, textAlign: 'center' }}>
+                      <Badge bg="#dcfce7" color="#16a34a">Sí</Badge>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h3 style={styles.h3}>Configuración inicial</h3>
+          <StepCard number="1" title="Acceder a la vista de Cargos">
+            En el menú lateral, haga clic en <strong>🏛️ Cargos</strong>.
+          </StepCard>
+          <StepCard number="2" title="Crear cargos por defecto" color="#f59e0b">
+            Haga clic en <strong>"Crear Cargos por Defecto"</strong>. Se crearán los 6 cargos de la tabla anterior.
+            Si ya existen, no se duplicarán.
+          </StepCard>
+
+          <h3 style={styles.h3}>Crear un cargo personalizado</h3>
+          <StepCard number="1" title="Abrir formulario">
+            Haga clic en <strong>"+ Nuevo Cargo"</strong>. Aparecerá un formulario.
+          </StepCard>
+          <StepCard number="2" title="Completar datos" color="#7c3aed">
+            <ul style={styles.ul}>
+              <li><strong>Nombre:</strong> Nombre descriptivo del cargo (ej: "Vocal del Comité")</li>
+              <li><strong>Nivel:</strong> Número de jerarquía (1 = más alto). Use un número mayor a 6 para cargos por debajo de los existentes</li>
+              <li><strong>Puede Registrar:</strong> Marque si este cargo puede inscribir otros directivos</li>
+            </ul>
+          </StepCard>
+          <StepCard number="3" title="Guardar" color="#16a34a">
+            Haga clic en <strong>"Guardar"</strong>. El cargo aparecerá en la tabla.
+          </StepCard>
+
+          <h3 style={styles.h3}>Editar / Desactivar</h3>
+          <ScreenMock title="Cargos del Partido">
+            <div style={{ padding: '0.5rem' }}>
+              <table style={{ ...styles.table, fontSize: '0.8rem' }}>
+                <thead>
+                  <tr>
+                    <th style={{ ...styles.th, padding: '0.4rem 0.5rem' }}>Nivel</th>
+                    <th style={{ ...styles.th, padding: '0.4rem 0.5rem' }}>Cargo</th>
+                    <th style={{ ...styles.th, padding: '0.4rem 0.5rem', textAlign: 'center' }}>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style={{ ...styles.td, padding: '0.4rem 0.5rem', textAlign: 'center' }}>1</td>
+                    <td style={{ ...styles.td, padding: '0.4rem 0.5rem' }}>Presidente del Partido</td>
+                    <td style={{ ...styles.td, padding: '0.4rem 0.5rem', textAlign: 'center' }}>
+                      <span style={{ background: '#2563eb', color: '#fff', padding: '2px 8px', borderRadius: '4px', fontSize: '0.7rem', marginRight: '4px' }}>Editar</span>
+                      <span style={{ background: '#dc2626', color: '#fff', padding: '2px 8px', borderRadius: '4px', fontSize: '0.7rem' }}>Desactivar</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </ScreenMock>
+
+          <InfoBox type="warning">
+            <strong>Desactivar</strong> un cargo no lo elimina permanentemente. Los directivos existentes con ese cargo
+            seguirán registrados, pero el cargo no aparecerá disponible para nuevos registros.
+          </InfoBox>
+        </div>
+      );
+    }
+
+    function DirectivosSection() {
+      return (
+        <div>
+          <h2 style={styles.sectionTitle}>👔 Directivos del Partido</h2>
+          <p style={styles.p}>
+            Aquí se registran los miembros del partido que tendrán acceso al sistema y podrán inscribir
+            a otros directivos según la cadena jerárquica.
+          </p>
+
+          <h3 style={styles.h3}>Vista principal</h3>
+          <p style={styles.p}>La tabla muestra todos los directivos registrados con:</p>
+          <div style={styles.columnsGrid}>
+            {[
+              { col: 'DNI', desc: 'Documento de identidad (8 dígitos)' },
+              { col: 'Nombre', desc: 'Nombre completo del directivo' },
+              { col: 'Cargo', desc: 'Cargo asignado dentro del partido' },
+              { col: 'Referido por', desc: 'DNI del directivo que lo registró' },
+              { col: 'Región', desc: 'Región asignada (para coordinadores regionales)' },
+              { col: 'Teléfono', desc: 'Número de contacto' },
+              { col: 'Estado', desc: 'Activo o Inactivo' },
+            ].map(c => (
+              <div key={c.col} style={styles.colItem}>
+                <strong>{c.col}:</strong> {c.desc}
+              </div>
+            ))}
+          </div>
+
+          <h3 style={styles.h3}>Registrar el primer Presidente</h3>
+          <InfoBox type="info">
+            El primer directivo (Presidente del Partido) debe ser registrado por el <strong>administrador del sistema</strong>
+            (usuario que inicia sesión con email). Una vez registrado, el Presidente puede registrar al Secretario General, y así sucesivamente.
+          </InfoBox>
+
+          <StepCard number="1" title="Ingresar como admin">
+            Inicie sesión con su cuenta de administrador (email + contraseña).
+          </StepCard>
+          <StepCard number="2" title="Ir a Directivos">
+            En el menú lateral, haga clic en <strong>👔 Directivos</strong>.
+          </StepCard>
+          <StepCard number="3" title="Nuevo Directivo" color="#1e40af">
+            Haga clic en <strong>"+ Nuevo Directivo"</strong>. Se abrirá el formulario de registro.
+          </StepCard>
+
+          <h3 style={styles.h3}>Formulario de registro</h3>
+          <ScreenMock title="Registrar Nuevo Directivo">
+            <div style={{ padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+              <div style={{ display: 'flex', gap: '0.75rem' }}>
+                <div style={{ flex: 1 }}>
+                  <div style={styles.mockLabel}>DNI</div>
+                  <div style={{ display: 'flex', gap: '0.3rem' }}>
+                    <div style={styles.mockInput}>12345678</div>
+                    <div style={{ ...styles.mockBtn, background: '#f59e0b' }}>Buscar</div>
+                  </div>
+                </div>
+                <div style={{ flex: 1 }}>
+                  <div style={styles.mockLabel}>Cargo</div>
+                  <div style={styles.mockInput}>Presidente del Partido (Nivel 1) ▾</div>
+                </div>
+              </div>
+              <div>
+                <div style={styles.mockLabel}>Nombres</div>
+                <div style={styles.mockInput}>JUAN CARLOS</div>
+              </div>
+              <div style={{ display: 'flex', gap: '0.75rem' }}>
+                <div style={{ flex: 1 }}>
+                  <div style={styles.mockLabel}>Apellido Paterno</div>
+                  <div style={styles.mockInput}>PÉREZ</div>
+                </div>
+                <div style={{ flex: 1 }}>
+                  <div style={styles.mockLabel}>Apellido Materno</div>
+                  <div style={styles.mockInput}>GARCÍA</div>
+                </div>
+              </div>
+              <div style={{ display: 'flex', gap: '0.75rem' }}>
+                <div style={{ flex: 1 }}>
+                  <div style={styles.mockLabel}>Contraseña</div>
+                  <div style={styles.mockInput}>••••••••</div>
+                </div>
+                <div style={{ flex: 1 }}>
+                  <div style={styles.mockLabel}>Referido por (DNI)</div>
+                  <div style={{ ...styles.mockInput, color: '#94a3b8' }}>DNI del que registra</div>
+                </div>
+              </div>
+              <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.25rem' }}>
+                <div style={{ ...styles.mockBtn, background: '#16a34a' }}>Registrar Directivo</div>
+                <div style={{ ...styles.mockBtn, background: '#94a3b8' }}>Cancelar</div>
+              </div>
+            </div>
+          </ScreenMock>
+
+          <StepCard number="4" title="Buscar DNI" color="#f59e0b">
+            Ingrese los 8 dígitos del DNI y presione <strong>"Buscar"</strong>.
+            El sistema consultará la base de datos de RENIEC y autocompletará los nombres y apellidos.
+          </StepCard>
+          <StepCard number="5" title="Seleccionar cargo" color="#7c3aed">
+            Elija el cargo del dropdown. Para el primer directivo, seleccione <strong>"Presidente del Partido (Nivel 1)"</strong>.
+          </StepCard>
+          <StepCard number="6" title="Asignar contraseña" color="#dc2626">
+            Defina una contraseña de al menos 6 caracteres. El directivo usará esta contraseña para ingresar al sistema.
+          </StepCard>
+          <StepCard number="7" title="Registrar" color="#16a34a">
+            Haga clic en <strong>"Registrar Directivo"</strong>. El directivo aparecerá en la tabla principal.
+          </StepCard>
+
+          <h3 style={styles.h3}>Filtros y búsqueda</h3>
+          <p style={styles.p}>La vista incluye:</p>
+          <ul style={styles.ul}>
+            <li><strong>Buscador:</strong> Filtra por DNI o nombre en tiempo real</li>
+            <li><strong>Filtro por cargo:</strong> Dropdown para ver solo directivos de un cargo específico</li>
+            <li><strong>Contador:</strong> Muestra el total de directivos filtrados</li>
+          </ul>
+
+          <InfoBox type="tip">
+            Cuando un directivo registra a otro, el campo <strong>"Referido por"</strong> se puede llenar
+            automáticamente con el DNI del directivo que está realizando el registro.
+          </InfoBox>
+        </div>
+      );
+    }
+
+    function InvitacionesSection() {
+      return (
+        <div>
+          <h2 style={styles.sectionTitle}>✉️ Invitaciones</h2>
+          <p style={styles.p}>
+            Desde esta vista se envían invitaciones por SMS a personas que el partido desea
+            reclutar como personeros electorales.
+          </p>
+
+          <h3 style={styles.h3}>Panel de estadísticas</h3>
+          <div style={styles.statsDemo}>
+            {[
+              { num: '156', label: 'Total', color: '#1e293b' },
+              { num: '23', label: 'Pendientes', color: '#d97706' },
+              { num: '120', label: 'Enviadas', color: '#2563eb' },
+              { num: '13', label: 'Registradas', color: '#16a34a' },
+              { num: '8', label: 'Hoy', color: '#7c3aed' },
+            ].map(s => (
+              <div key={s.label} style={styles.statDemo}>
+                <div style={{ fontSize: '1.3rem', fontWeight: 700, color: s.color }}>{s.num}</div>
+                <div style={{ fontSize: '0.7rem', color: '#94a3b8', textTransform: 'uppercase' }}>{s.label}</div>
+              </div>
+            ))}
+          </div>
+
+          <h3 style={styles.h3}>Enviar una invitación</h3>
+          <StepCard number="1" title="Ingresar DNI del invitado">
+            Escriba los 8 dígitos del DNI y presione <strong>"Buscar"</strong> para autocompletar el nombre.
+          </StepCard>
+          <StepCard number="2" title="Ingresar teléfono" color="#f59e0b">
+            Escriba el número de celular del invitado (9 dígitos).
+          </StepCard>
+          <StepCard number="3" title="Verificar preview del SMS" color="#7c3aed">
+            El sistema mostrará una <strong>previsualización</strong> del mensaje SMS
+            con las variables reemplazadas por los datos ingresados:
+
+            <div style={{ marginTop: '0.5rem', background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '6px', padding: '0.6rem', fontSize: '0.85rem', color: '#166534' }}>
+              📱 <em>Hola Juan Pérez García, estás invitado(a) a ser personero del partido
+              para las Elecciones 2026. Regístrate en: https://peru-electoral.com/registro</em>
+            </div>
+          </StepCard>
+          <StepCard number="4" title="Enviar" color="#16a34a">
+            Haga clic en <strong>"Enviar Invitación"</strong>. La invitación quedará registrada
+            en el historial con estado <Badge bg="#fef3c7" color="#d97706">pendiente</Badge>.
+          </StepCard>
+
+          <h3 style={styles.h3}>Estados de invitación</h3>
+          <table style={styles.table}>
+            <thead>
+              <tr>
+                <th style={styles.th}>Estado</th>
+                <th style={styles.th}>Significado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style={styles.td}><Badge bg="#fef3c7" color="#d97706">pendiente</Badge></td><td style={styles.td}>Invitación registrada, SMS pendiente de envío</td></tr>
+              <tr><td style={styles.td}><Badge bg="#dbeafe" color="#2563eb">enviado</Badge></td><td style={styles.td}>SMS enviado exitosamente al teléfono</td></tr>
+              <tr><td style={styles.td}><Badge bg="#dcfce7" color="#16a34a">registrado</Badge></td><td style={styles.td}>La persona se registró como personero en el sistema</td></tr>
+              <tr><td style={styles.td}><Badge bg="#fef2f2" color="#dc2626">error</Badge></td><td style={styles.td}>Hubo un error al enviar el SMS</td></tr>
+            </tbody>
+          </table>
+
+          <h3 style={styles.h3}>Historial</h3>
+          <p style={styles.p}>
+            Debajo del formulario se muestra una tabla con todas las invitaciones enviadas,
+            incluyendo fecha, DNI, nombre, teléfono, quién invitó y el estado actual.
+          </p>
+
+          <InfoBox type="warning">
+            Actualmente el SMS queda en estado <strong>"pendiente"</strong> hasta que se integre
+            un proveedor de SMS (Twilio, AWS SNS, etc.). El texto del mensaje se genera y almacena correctamente.
+          </InfoBox>
+        </div>
+      );
+    }
+
+    function FlujoSection() {
+      return (
+        <div>
+          <h2 style={styles.sectionTitle}>🔄 Flujo de Trabajo Recomendado</h2>
+          <p style={styles.p}>
+            Siga estos pasos en orden para configurar correctamente el sistema de directivos:
+          </p>
+
+          <div style={styles.flowContainer}>
+            {[
+              { step: '1', title: 'Configurar Parámetros', desc: 'Ir a ⚙️ Parámetros → "Crear Parámetros por Defecto" → Editar el texto del SMS si lo desea', icon: '⚙️', color: '#7c3aed' },
+              { step: '2', title: 'Crear Cargos', desc: 'Ir a 🏛️ Cargos → "Crear Cargos por Defecto" → Agregar cargos adicionales si se necesitan', icon: '🏛️', color: '#2563eb' },
+              { step: '3', title: 'Registrar Presidente', desc: 'Ir a 👔 Directivos → "+ Nuevo Directivo" → Registrar al Presidente del Partido con su DNI y contraseña', icon: '👔', color: '#16a34a' },
+              { step: '4', title: 'Cadena de registro', desc: 'El Presidente registra al Secretario General, quien registra a Coordinadores Generales, y así sucesivamente', icon: '🔗', color: '#f59e0b' },
+              { step: '5', title: 'Invitar personeros', desc: 'Los directivos van a ✉️ Invitaciones → Ingresan DNI + teléfono → Envían invitación por SMS', icon: '✉️', color: '#dc2626' },
+            ].map((f, i, arr) => (
+              <React.Fragment key={f.step}>
+                <div style={{ ...styles.flowCard, borderLeft: `4px solid ${f.color}` }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.5rem' }}>
+                    <div style={{ ...styles.flowNum, background: f.color }}>{f.step}</div>
+                    <span style={{ fontSize: '1.2rem' }}>{f.icon}</span>
+                    <h4 style={{ margin: 0, color: '#1e293b' }}>{f.title}</h4>
+                  </div>
+                  <p style={{ margin: 0, fontSize: '0.88rem', color: '#475569', lineHeight: 1.5 }}>{f.desc}</p>
+                </div>
+                {i < arr.length - 1 && (
+                  <div style={styles.flowArrow}>↓</div>
+                )}
+              </React.Fragment>
+            ))}
+          </div>
+
+          <InfoBox type="success">
+            Una vez completados estos pasos, el partido tendrá una estructura jerárquica completa
+            con trazabilidad de quién registró a quién, y un sistema de invitaciones para reclutar personeros.
+          </InfoBox>
+        </div>
+      );
+    }
+
+    function FaqSection() {
+      return (
+        <div>
+          <h2 style={styles.sectionTitle}>❓ Preguntas Frecuentes</h2>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+            {FAQ_ITEMS.map((f, i) => <FaqItem key={i} q={f.q} a={f.a} />)}
+          </div>
+        </div>
+      );
+    }
+
+    /* ───────── Main App ───────── */
+
+    function App() {
+      const [active, setActive] = useState('intro');
+      const mainRef = useRef(null);
+
+      const handleSelect = (id) => {
+        setActive(id);
+        mainRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      const renderSection = () => {
+        switch (active) {
+          case 'intro': return <IntroSection />;
+          case 'parametros': return <ParametrosSection />;
+          case 'cargos': return <CargosSection />;
+          case 'directivos': return <DirectivosSection />;
+          case 'invitaciones': return <InvitacionesSection />;
+          case 'flujo': return <FlujoSection />;
+          case 'faq': return <FaqSection />;
+          default: return <IntroSection />;
+        }
+      };
+
+      return (
+        <>
+          <Sidebar active={active} onSelect={handleSelect} />
+          <main className="main-content" ref={mainRef} style={styles.main}>
+            <div style={styles.mainInner}>
+              {renderSection()}
+            </div>
+            <footer style={styles.footer}>
+              Sistema de Personeros Electorales — Elecciones 2026 — Manual v2.1
+            </footer>
+          </main>
+        </>
+      );
+    }
+
+    /* ───────── Styles ───────── */
+    const styles = {
+      sidebar: {
+        position: 'fixed', top: 0, left: 0, bottom: 0, width: '270px',
+        background: 'linear-gradient(180deg, #1e3a5f 0%, #0f2440 100%)',
+        color: '#fff', display: 'flex', flexDirection: 'column',
+        zIndex: 100, overflowY: 'auto',
+      },
+      sidebarHeader: {
+        padding: '1.25rem 1rem', borderBottom: '1px solid rgba(255,255,255,0.1)',
+        display: 'flex', alignItems: 'center', gap: '0.75rem',
+      },
+      logoIcon: { fontSize: '1.8rem' },
+      logoTitle: { fontWeight: 700, fontSize: '0.95rem' },
+      logoSub: { fontSize: '0.72rem', color: 'rgba(255,255,255,0.5)' },
+      nav: { flex: 1, padding: '0.75rem 0.5rem', display: 'flex', flexDirection: 'column', gap: '2px' },
+      navBtn: {
+        display: 'flex', alignItems: 'center', gap: '0.65rem',
+        padding: '0.65rem 0.9rem', background: 'transparent', border: 'none',
+        color: 'rgba(255,255,255,0.65)', cursor: 'pointer', borderRadius: '8px',
+        fontSize: '0.88rem', textAlign: 'left', transition: 'all 0.15s', width: '100%',
+      },
+      navBtnActive: { background: 'rgba(255,255,255,0.15)', color: '#fff', fontWeight: 600 },
+      navIcon: { fontSize: '1rem', width: '22px', textAlign: 'center' },
+      sidebarFooter: { padding: '1rem', borderTop: '1px solid rgba(255,255,255,0.1)', textAlign: 'center' },
+      version: { fontSize: '0.7rem', color: 'rgba(255,255,255,0.35)' },
+      main: {
+        marginLeft: '270px', minHeight: '100vh', overflowY: 'auto',
+      },
+      mainInner: {
+        maxWidth: '850px', margin: '0 auto', padding: '2rem 2rem 3rem',
+      },
+      footer: {
+        textAlign: 'center', padding: '1.5rem', fontSize: '0.75rem', color: '#94a3b8',
+        borderTop: '1px solid #e2e8f0',
+      },
+      sectionTitle: { fontSize: '1.5rem', fontWeight: 700, color: '#1e293b', marginBottom: '1rem', paddingBottom: '0.75rem', borderBottom: '2px solid #e2e8f0' },
+      h3: { fontSize: '1.1rem', fontWeight: 600, color: '#334155', margin: '1.5rem 0 0.75rem' },
+      p: { fontSize: '0.92rem', lineHeight: 1.7, color: '#475569', marginBottom: '0.75rem' },
+      ul: { paddingLeft: '1.25rem', margin: '0.5rem 0', fontSize: '0.88rem', lineHeight: 1.7, color: '#475569' },
+      code: { background: '#f1f5f9', padding: '0.15rem 0.4rem', borderRadius: '4px', fontSize: '0.82rem', fontFamily: 'monospace', color: '#1e40af' },
+      // Step card
+      stepCard: { background: '#fff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '1rem', marginBottom: '0.75rem', boxShadow: '0 1px 2px rgba(0,0,0,0.04)' },
+      stepNum: { width: '28px', height: '28px', borderRadius: '50%', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '0.82rem', flexShrink: 0 },
+      stepTitle: { margin: '0 0 0.35rem', fontSize: '0.95rem', color: '#1e293b' },
+      stepBody: { fontSize: '0.88rem', lineHeight: 1.6, color: '#475569' },
+      // Info box
+      infoBox: { display: 'flex', gap: '0.65rem', alignItems: 'flex-start', padding: '0.85rem 1rem', borderRadius: '8px', border: '1px solid', marginTop: '1rem', marginBottom: '0.75rem', fontSize: '0.88rem', lineHeight: 1.6 },
+      // Table
+      table: { width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem', background: '#fff', borderRadius: '8px', overflow: 'hidden', border: '1px solid #e2e8f0' },
+      th: { padding: '0.6rem 0.75rem', background: '#f8fafc', borderBottom: '2px solid #e2e8f0', fontWeight: 600, color: '#475569', fontSize: '0.78rem', textTransform: 'uppercase', textAlign: 'left' },
+      td: { padding: '0.55rem 0.75rem', borderBottom: '1px solid #f1f5f9', color: '#334155' },
+      badge: { padding: '0.15rem 0.5rem', borderRadius: '10px', fontSize: '0.75rem', fontWeight: 600, whiteSpace: 'nowrap' },
+      // Screen mock
+      screenMock: { background: '#fff', border: '1px solid #d1d5db', borderRadius: '10px', overflow: 'hidden', margin: '1rem 0', boxShadow: '0 2px 8px rgba(0,0,0,0.08)' },
+      screenBar: { background: '#f3f4f6', padding: '0.5rem 0.75rem', display: 'flex', alignItems: 'center', gap: '0.75rem', borderBottom: '1px solid #e5e7eb' },
+      dots: { display: 'flex', gap: '5px' },
+      dot: { width: '10px', height: '10px', borderRadius: '50%' },
+      screenTitle: { fontSize: '0.78rem', fontWeight: 600, color: '#6b7280' },
+      screenBody: { minHeight: '60px' },
+      mockLabel: { fontSize: '0.72rem', fontWeight: 600, color: '#64748b', marginBottom: '3px' },
+      mockInput: { background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '5px', padding: '0.35rem 0.5rem', fontSize: '0.8rem', color: '#334155' },
+      mockBtn: { display: 'inline-block', padding: '0.35rem 0.75rem', borderRadius: '5px', color: '#fff', fontSize: '0.78rem', fontWeight: 500, cursor: 'default' },
+      // Feature grid
+      featureGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.75rem', margin: '1.25rem 0' },
+      featureCard: { background: '#fff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '1rem', textAlign: 'center', boxShadow: '0 1px 2px rgba(0,0,0,0.04)' },
+      featureIcon: { fontSize: '2rem', marginBottom: '0.4rem' },
+      featureTitle: { margin: '0 0 0.25rem', fontSize: '0.95rem', color: '#1e293b' },
+      featureDesc: { margin: 0, fontSize: '0.8rem', color: '#64748b', lineHeight: 1.4 },
+      // Chain
+      chainWrap: { display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.3rem', margin: '1rem 0', padding: '1rem', background: '#fff', borderRadius: '10px', border: '1px solid #e2e8f0' },
+      chainNode: { display: 'flex', alignItems: 'center', gap: '0.4rem', background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '8px', padding: '0.4rem 0.65rem' },
+      chainLevel: { width: '22px', height: '22px', borderRadius: '50%', background: '#2563eb', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.7rem', fontWeight: 700 },
+      chainName: { fontSize: '0.78rem', fontWeight: 500, color: '#1e40af', whiteSpace: 'nowrap' },
+      chainArrow: { fontSize: '1.1rem', color: '#94a3b8', fontWeight: 700 },
+      // Columns grid
+      columnsGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '0.5rem', margin: '0.75rem 0' },
+      colItem: { fontSize: '0.85rem', color: '#475569', padding: '0.5rem 0.75rem', background: '#fff', borderRadius: '6px', border: '1px solid #f1f5f9' },
+      // Stats demo
+      statsDemo: { display: 'flex', gap: '0.75rem', flexWrap: 'wrap', margin: '0.75rem 0' },
+      statDemo: { background: '#fff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '0.6rem 1rem', minWidth: '90px', textAlign: 'center', boxShadow: '0 1px 2px rgba(0,0,0,0.04)' },
+      // Flow
+      flowContainer: { display: 'flex', flexDirection: 'column', alignItems: 'stretch', margin: '1rem 0' },
+      flowCard: { background: '#fff', borderRadius: '10px', padding: '1rem 1.25rem', border: '1px solid #e2e8f0', boxShadow: '0 1px 2px rgba(0,0,0,0.04)' },
+      flowNum: { width: '28px', height: '28px', borderRadius: '50%', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '0.85rem', flexShrink: 0 },
+      flowArrow: { textAlign: 'center', fontSize: '1.3rem', color: '#cbd5e1', padding: '0.2rem 0' },
+      // FAQ
+      faqItem: { background: '#fff', border: '1px solid #e2e8f0', borderRadius: '8px', overflow: 'hidden' },
+      faqQ: { display: 'block', width: '100%', padding: '0.75rem 1rem', background: 'transparent', border: 'none', cursor: 'pointer', fontSize: '0.92rem', fontWeight: 600, color: '#1e293b', textAlign: 'left' },
+      faqA: { padding: '0 1rem 0.75rem', fontSize: '0.88rem', lineHeight: 1.6, color: '#475569' },
+    };
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>

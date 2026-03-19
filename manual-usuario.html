@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual de Usuario — Sistema Electoral Perú 2026</title>
+<style>
+  :root {
+    --blue: #1e40af;
+    --blue-light: #3b82f6;
+    --blue-bg: #eff6ff;
+    --green: #16a34a;
+    --green-bg: #f0fdf4;
+    --amber: #f59e0b;
+    --amber-bg: #fffbeb;
+    --red: #ef4444;
+    --red-bg: #fef2f2;
+    --gray: #64748b;
+    --gray-light: #f8fafc;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --text-light: #475569;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    line-height: 1.7;
+    background: #f1f5f9;
+  }
+
+  /* --- SIDEBAR NAV --- */
+  .sidebar {
+    position: fixed;
+    top: 0; left: 0;
+    width: 280px;
+    height: 100vh;
+    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    color: #fff;
+    overflow-y: auto;
+    z-index: 100;
+    padding: 1.5rem 0;
+    scrollbar-width: thin;
+    scrollbar-color: #334155 transparent;
+  }
+  .sidebar-logo {
+    text-align: center;
+    padding: 0.5rem 1.5rem 1.5rem;
+    border-bottom: 1px solid #334155;
+    margin-bottom: 1rem;
+  }
+  .sidebar-logo h2 { font-size: 1.1rem; font-weight: 700; letter-spacing: 0.02em; }
+  .sidebar-logo small { color: #94a3b8; font-size: 0.75rem; }
+  .nav-section { padding: 0.5rem 1.25rem 0.25rem; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; font-weight: 700; }
+  .nav-link {
+    display: block;
+    padding: 0.5rem 1.5rem;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: all 0.15s;
+    border-left: 3px solid transparent;
+  }
+  .nav-link:hover { background: rgba(255,255,255,0.06); color: #fff; border-left-color: var(--blue-light); }
+  .nav-link.sub { padding-left: 2.5rem; font-size: 0.8rem; color: #94a3b8; }
+  .nav-link.sub:hover { color: #e2e8f0; }
+
+  /* --- MAIN CONTENT --- */
+  .main {
+    margin-left: 280px;
+    padding: 2rem 3rem 4rem;
+    max-width: 960px;
+  }
+
+  /* --- HEADER --- */
+  .page-header {
+    background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 50%, #2563eb 100%);
+    color: #fff;
+    padding: 3rem;
+    border-radius: 16px;
+    margin-bottom: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-header::after {
+    content: '🗳️';
+    position: absolute;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 5rem;
+    opacity: 0.15;
+  }
+  .page-header h1 { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; }
+  .page-header p { opacity: 0.85; font-size: 1rem; max-width: 500px; }
+  .page-header .version { margin-top: 1rem; font-size: 0.8rem; opacity: 0.6; }
+
+  /* --- SECTIONS --- */
+  .section {
+    background: #fff;
+    border-radius: 12px;
+    padding: 2rem 2.5rem;
+    margin-bottom: 2rem;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .section h2 {
+    font-size: 1.35rem;
+    color: var(--blue);
+    border-bottom: 2px solid var(--blue);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .section h3 {
+    font-size: 1.05rem;
+    color: var(--text);
+    margin: 1.5rem 0 0.75rem;
+    padding-left: 0.75rem;
+    border-left: 3px solid var(--blue-light);
+  }
+  .section h4 {
+    font-size: 0.92rem;
+    color: var(--text-light);
+    margin: 1rem 0 0.5rem;
+    font-weight: 600;
+  }
+  .section p { margin-bottom: 0.75rem; color: var(--text-light); }
+  .section ul, .section ol { margin: 0.5rem 0 1rem 1.5rem; color: var(--text-light); }
+  .section li { margin-bottom: 0.35rem; }
+
+  /* --- CALLOUT BOXES --- */
+  .callout {
+    padding: 1rem 1.25rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+  .callout-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .callout-info { background: var(--blue-bg); border-left: 4px solid var(--blue-light); }
+  .callout-success { background: var(--green-bg); border-left: 4px solid var(--green); }
+  .callout-warning { background: var(--amber-bg); border-left: 4px solid var(--amber); }
+  .callout-danger { background: var(--red-bg); border-left: 4px solid var(--red); }
+
+  /* --- BADGE --- */
+  .badge {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    vertical-align: middle;
+  }
+  .badge-blue { background: #dbeafe; color: #1e40af; }
+  .badge-green { background: #dcfce7; color: #166534; }
+  .badge-amber { background: #fef3c7; color: #92400e; }
+  .badge-red { background: #fee2e2; color: #991b1b; }
+  .badge-gray { background: #f1f5f9; color: #475569; }
+
+  /* --- KEY SHORTCUT / CODE --- */
+  kbd {
+    background: #f1f5f9;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    padding: 0.1rem 0.4rem;
+    font-size: 0.82rem;
+    font-family: 'Consolas', monospace;
+    color: var(--text);
+  }
+
+  /* --- TABLE --- */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.88rem;
+  }
+  th {
+    background: var(--gray-light);
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-light);
+    border-bottom: 2px solid var(--border);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  td {
+    padding: 0.55rem 0.75rem;
+    border-bottom: 1px solid #f1f5f9;
+    color: var(--text-light);
+  }
+  tr:hover td { background: #fafbff; }
+
+  /* --- STEP LIST --- */
+  .steps { counter-reset: step; list-style: none; padding: 0; margin: 1rem 0; }
+  .steps li {
+    counter-increment: step;
+    padding: 0.75rem 0 0.75rem 3rem;
+    position: relative;
+    border-left: 2px solid var(--border);
+    margin-left: 1rem;
+    color: var(--text-light);
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: -0.85rem;
+    top: 0.65rem;
+    width: 1.6rem;
+    height: 1.6rem;
+    background: var(--blue);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .steps li:last-child { border-left-color: transparent; }
+
+  /* --- SCREENSHOT PLACEHOLDER --- */
+  .screenshot {
+    background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+    border: 2px dashed #cbd5e1;
+    border-radius: 10px;
+    padding: 2rem;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 0.85rem;
+    margin: 1rem 0;
+  }
+
+  /* --- COLOR SWATCH --- */
+  .color-row { display: flex; align-items: center; gap: 0.75rem; margin: 0.4rem 0; }
+  .color-swatch { width: 2rem; height: 1.2rem; border-radius: 4px; border: 1px solid rgba(0,0,0,0.08); flex-shrink: 0; }
+
+  /* --- RESPONSIVE --- */
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; padding: 1rem; }
+    .page-header { padding: 2rem; }
+    .page-header h1 { font-size: 1.5rem; }
+    .section { padding: 1.25rem; }
+  }
+
+  @media print {
+    .sidebar { display: none; }
+    .main { margin-left: 0; max-width: 100%; }
+    .section { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ SIDEBAR ============ -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <h2>📋 Manual de Usuario</h2>
+    <small>Sistema Electoral Perú 2026</small>
+  </div>
+
+  <div class="nav-section">Inicio</div>
+  <a class="nav-link" href="#intro">Introducción</a>
+  <a class="nav-link" href="#roles">Roles de Usuario</a>
+  <a class="nav-link" href="#acceso">Acceso al Sistema</a>
+
+  <div class="nav-section">Módulos</div>
+  <a class="nav-link" href="#dashboard">Panel Principal</a>
+  <a class="nav-link sub" href="#metricas">Métricas Nacionales</a>
+  <a class="nav-link sub" href="#progreso">Progreso Diario</a>
+  <a class="nav-link sub" href="#alertas">Alertas de Cobertura</a>
+  <a class="nav-link sub" href="#tarjetas-tabla">Vista Tarjetas / Tabla</a>
+  <a class="nav-link sub" href="#pareto">Análisis Pareto</a>
+
+  <a class="nav-link" href="#drilldown">Navegación por Niveles</a>
+  <a class="nav-link sub" href="#departamento">Departamento</a>
+  <a class="nav-link sub" href="#provincia">Provincia</a>
+  <a class="nav-link sub" href="#distrito">Distrito y Mesas</a>
+
+  <a class="nav-link" href="#mapa">Mapa de Cobertura</a>
+  <a class="nav-link" href="#personeros">Gestión de Personeros</a>
+  <a class="nav-link sub" href="#registro-publico">Registro Público</a>
+  <a class="nav-link sub" href="#lista-personeros">Lista de Personeros</a>
+  <a class="nav-link sub" href="#dni-lookup">Consulta DNI</a>
+
+  <a class="nav-link" href="#asignaciones">Asignaciones</a>
+  <a class="nav-link sub" href="#auto-asignacion">Auto-Asignación</a>
+  <a class="nav-link sub" href="#manual">Asignación Manual</a>
+
+  <div class="nav-section">Referencia</div>
+  <a class="nav-link" href="#colores">Códigos de Color</a>
+  <a class="nav-link" href="#estados">Estados de Personero</a>
+  <a class="nav-link" href="#coordinadores">Coordinadores</a>
+  <a class="nav-link" href="#faq">Preguntas Frecuentes</a>
+</nav>
+
+<!-- ============ MAIN ============ -->
+<div class="main">
+
+  <!-- HEADER -->
+  <div class="page-header" id="intro">
+    <h1>Sistema de Gestión Electoral</h1>
+    <p>Plataforma integral para el registro, asignación y monitoreo de personeros de mesa en las Elecciones Generales Perú 2026.</p>
+    <div class="version">Versión 1.0 — Marzo 2026</div>
+  </div>
+
+  <!-- ============================== -->
+  <!-- INTRODUCCION                   -->
+  <!-- ============================== -->
+  <div class="section">
+    <h2>📖 Introducción</h2>
+    <p>
+      Este sistema permite a un partido político gestionar todo el ciclo de vida de sus personeros de mesa:
+      desde el registro hasta la confirmación en cada mesa de sufragio del país.
+    </p>
+    <p>El sistema se organiza en cuatro módulos principales:</p>
+    <table>
+      <tr><th>Módulo</th><th>Función</th></tr>
+      <tr><td><strong>Dashboard</strong></td><td>Visión general de cobertura nacional con métricas, alertas y progreso diario</td></tr>
+      <tr><td><strong>Mapa</strong></td><td>Visualización geográfica interactiva de la cobertura por departamento</td></tr>
+      <tr><td><strong>Personeros</strong></td><td>Registro, búsqueda y gestión de personeros</td></tr>
+      <tr><td><strong>Asignaciones</strong></td><td>Asignación automática y manual de personeros a mesas de sufragio</td></tr>
+    </table>
+    <p>La navegación jerárquica permite hacer drill-down desde el nivel nacional hasta la mesa individual:</p>
+    <p style="text-align:center; font-size:0.95rem; font-weight:600; color:var(--blue); padding:0.75rem 0;">
+      Nacional → Departamento → Provincia → Distrito → Local de Votación → Mesa
+    </p>
+  </div>
+
+  <!-- ============================== -->
+  <!-- ROLES                          -->
+  <!-- ============================== -->
+  <div class="section" id="roles">
+    <h2>👤 Roles de Usuario</h2>
+    <p>El sistema maneja diferentes niveles de acceso según el rol asignado:</p>
+    <table>
+      <tr><th>Rol</th><th>Acceso</th><th>Restricciones</th></tr>
+      <tr>
+        <td><span class="badge badge-blue">Administrador</span></td>
+        <td>Acceso total a todos los módulos</td>
+        <td>Ninguna</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-green">Coordinador</span></td>
+        <td>Dashboard, Mapa, Personeros, Asignaciones</td>
+        <td>Ninguna</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-amber">Supervisor</span></td>
+        <td>Dashboard (solo su departamento), Mapa, Personeros</td>
+        <td>No ve otros departamentos; no accede a Asignaciones</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-gray">Visor</span></td>
+        <td>Dashboard y Mapa (solo lectura)</td>
+        <td>No puede registrar ni asignar</td>
+      </tr>
+    </table>
+    <div class="callout callout-info">
+      <span class="callout-icon">ℹ️</span>
+      <div>Los <strong>supervisores</strong> ven únicamente la información de su departamento asignado. En el mapa, los demás departamentos aparecen atenuados y no son clicables.</div>
+    </div>
+  </div>
+
+  <!-- ============================== -->
+  <!-- ACCESO                         -->
+  <!-- ============================== -->
+  <div class="section" id="acceso">
+    <h2>🔐 Acceso al Sistema</h2>
+    <h3>Iniciar Sesión</h3>
+    <ol class="steps">
+      <li>Ingrese a la dirección web del sistema en su navegador.</li>
+      <li>Introduzca su <strong>correo electrónico</strong> y <strong>contraseña</strong> proporcionados por el administrador.</li>
+      <li>Haga clic en <strong>"Ingresar"</strong>.</li>
+      <li>El sistema lo redirigirá automáticamente al Panel Principal (Dashboard).</li>
+    </ol>
+    <div class="callout callout-warning">
+      <span class="callout-icon">⚠️</span>
+      <div>Si ve un mensaje de error, verifique sus credenciales. Después de varios intentos fallidos, contacte al administrador del sistema.</div>
+    </div>
+
+    <h3>Cerrar Sesión</h3>
+    <p>Haga clic en el botón <strong>"Cerrar sesión"</strong> ubicado en la parte inferior del menú lateral izquierdo. Su sesión se cerrará y será redirigido a la página de login.</p>
+  </div>
+
+  <!-- ============================== -->
+  <!-- DASHBOARD                      -->
+  <!-- ============================== -->
+  <div class="section" id="dashboard">
+    <h2>📊 Panel Principal (Dashboard)</h2>
+    <p>El Dashboard es la pantalla principal del sistema. Ofrece una visión completa del estado de la cobertura electoral.</p>
+
+    <h3 id="metricas">Métricas Nacionales</h3>
+    <p>En la parte superior se muestran cuatro indicadores clave:</p>
+    <table>
+      <tr><th>Indicador</th><th>Descripción</th><th>Icono</th></tr>
+      <tr><td><strong>Total Mesas</strong></td><td>Cantidad total de mesas de sufragio en el país</td><td>🗳️</td></tr>
+      <tr><td><strong>Electores</strong></td><td>Número total de electores registrados</td><td>📋</td></tr>
+      <tr><td><strong>Personeros</strong></td><td>Personeros registrados en el sistema</td><td>👥</td></tr>
+      <tr><td><strong>Cobertura</strong></td><td>Porcentaje de mesas con al menos un personero asignado</td><td>📈</td></tr>
+    </table>
+    <p>Debajo se muestra una <strong>barra de progreso</strong> visual con el desglose: personeros registrados, mesas totales y mesas sin cubrir.</p>
+
+    <h3 id="progreso">Panel de Progreso Diario</h3>
+    <p>Este panel (visible solo para administradores y coordinadores) muestra la evolución de los registros:</p>
+    <ul>
+      <li><strong>Hoy:</strong> cantidad de personeros registrados en el día actual.</li>
+      <li><strong>Gráfico de 7 días:</strong> mini gráfico de barras con los registros diarios de la última semana.</li>
+      <li><strong>Meta:</strong> total de personeros vs. total de mesas (objetivo: 1 personero por mesa).</li>
+      <li><strong>Contador regresivo:</strong> días restantes hasta la fecha de elección (12 de abril de 2026).</li>
+    </ul>
+    <div class="callout callout-danger">
+      <span class="callout-icon">🔴</span>
+      <div>El contador cambia de color según la urgencia: <strong style="color:#10b981">verde</strong> (más de 15 días), <strong style="color:#f59e0b">ámbar</strong> (8-15 días), <strong style="color:#ef4444">rojo</strong> (7 días o menos).</div>
+    </div>
+
+    <h3 id="alertas">Alertas de Cobertura Cero</h3>
+    <p>Si existen departamentos sin ningún personero registrado, aparecerá una alerta prominente en rojo:</p>
+    <div class="callout callout-danger">
+      <span class="callout-icon">⚠️</span>
+      <div><strong>X regiones sin ningún personero:</strong> AMAZONAS, HUANCAVELICA, ... (ejemplo)</div>
+    </div>
+    <p>Esto permite al Coordinador General identificar de inmediato las regiones que requieren atención urgente.</p>
+
+    <h3 id="tarjetas-tabla">Vista Tarjetas / Tabla</h3>
+    <p>La lista de departamentos puede visualizarse en dos modos. Use el botón de alternancia ubicado sobre la lista:</p>
+    <table>
+      <tr><th>Modo</th><th>Descripción</th><th>Ideal para</th></tr>
+      <tr>
+        <td><strong>▦ Tarjetas</strong></td>
+        <td>Cuadrícula visual con barras de progreso, colores y estrellas de prioridad</td>
+        <td>Vista rápida y ejecutiva</td>
+      </tr>
+      <tr>
+        <td><strong>☰ Tabla</strong></td>
+        <td>Tabla con columnas ordenables, filtro de búsqueda y conteo de resultados</td>
+        <td>Análisis detallado y comparativo</td>
+      </tr>
+    </table>
+    <h4>Funciones de la vista Tabla:</h4>
+    <ul>
+      <li><strong>Ordenar:</strong> haga clic en cualquier encabezado de columna. La flecha ▲/▼ indica la dirección.</li>
+      <li><strong>Buscar:</strong> escriba en el campo de búsqueda para filtrar por nombre de región o coordinador.</li>
+      <li><strong>Orden por defecto:</strong> cobertura ascendente (las regiones con peor cobertura aparecen primero).</li>
+      <li>Las filas con <strong>0% de cobertura</strong> se resaltan con fondo rojo claro.</li>
+    </ul>
+    <p>Las columnas disponibles son:</p>
+    <table>
+      <tr><th>Columna</th><th>Descripción</th></tr>
+      <tr><td>★</td><td>Estrella de prioridad Pareto</td></tr>
+      <tr><td>Región</td><td>Nombre del departamento</td></tr>
+      <tr><td>Coordinador</td><td>Nombre del coordinador regional o <span class="badge badge-red">Vacante</span></td></tr>
+      <tr><td>Mesas</td><td>Total de mesas de sufragio</td></tr>
+      <tr><td>Electores</td><td>Total de electores</td></tr>
+      <tr><td>Personeros</td><td>Personeros registrados</td></tr>
+      <tr><td>Cobertura</td><td>Porcentaje de cobertura (badge con color)</td></tr>
+      <tr><td>Faltan</td><td>Mesas aún sin personero</td></tr>
+    </table>
+
+    <h3 id="pareto">Análisis Pareto (80/20)</h3>
+    <p>El sistema aplica automáticamente el <strong>principio de Pareto</strong>: identifica las regiones que acumulan el 80% del total de mesas de sufragio. Estas regiones se marcan como <strong>prioritarias</strong> porque concentrar el esfuerzo allí produce el mayor impacto.</p>
+    <ul>
+      <li>En la vista <strong>Tarjetas</strong>: fondo amarillo y estrella dorada ★</li>
+      <li>En la vista <strong>Tabla</strong>: columna ★ con estrella dorada</li>
+    </ul>
+    <div class="callout callout-info">
+      <span class="callout-icon">💡</span>
+      <div>La regla Pareto se aplica en cada nivel: departamentos, provincias y distritos. Esto permite priorizar el esfuerzo en cualquier nivel de la jerarquía.</div>
+    </div>
+  </div>
+
+  <!-- ============================== -->
+  <!-- DRILL-DOWN                     -->
+  <!-- ============================== -->
+  <div class="section" id="drilldown">
+    <h2>🔍 Navegación por Niveles</h2>
+    <p>Desde el Dashboard puede hacer clic en cualquier departamento para ingresar a su detalle, y así sucesivamente hasta llegar a las mesas individuales.</p>
+
+    <h3 id="departamento">Nivel Departamento</h3>
+    <p>Muestra las <strong>provincias</strong> del departamento seleccionado con:</p>
+    <ul>
+      <li>Resumen: total de mesas, personeros, electores y cantidad de provincias</li>
+      <li>Badge de cobertura del departamento completo</li>
+      <li>Vista Tarjetas o Tabla (mismas funciones que el nivel nacional)</li>
+      <li>Análisis Pareto aplicado a las provincias</li>
+    </ul>
+    <p><strong>Migas de pan:</strong> <kbd>Nacional</kbd> › <kbd>Departamento</kbd> — puede hacer clic para volver.</p>
+
+    <h3 id="provincia">Nivel Provincia</h3>
+    <p>Muestra los <strong>distritos</strong> de la provincia seleccionada:</p>
+    <ul>
+      <li>Título con nombre de la provincia y conteo de distritos</li>
+      <li>Vista Tarjetas o Tabla con las mismas funciones</li>
+      <li>Cada tarjeta muestra: nombre, cobertura %, barra de progreso, mesas, personeros y faltantes</li>
+    </ul>
+    <p><strong>Migas de pan:</strong> <kbd>Nacional</kbd> › <kbd>Departamento</kbd> › <kbd>Provincia</kbd></p>
+
+    <h3 id="distrito">Nivel Distrito — Locales y Mesas</h3>
+    <p>Este es el nivel más detallado. Muestra los <strong>locales de votación</strong> del distrito:</p>
+    <h4>Tarjetas de Local:</h4>
+    <ul>
+      <li>Nombre del local de votación</li>
+      <li>Coordinador de local (en verde) o <span class="badge badge-red">Coord. Vacante</span> (en rojo)</li>
+      <li>Dirección del local</li>
+      <li>Barra de progreso de cobertura</li>
+      <li>Total de mesas y electores</li>
+    </ul>
+    <h4>Detalle de Mesas:</h4>
+    <p>Al hacer clic en un local, se despliegan sus mesas individuales. Cada mesa muestra:</p>
+    <ul>
+      <li><strong>Número de mesa</strong></li>
+      <li><strong>Estado:</strong> <span class="badge badge-gray">Vacía</span>, <span class="badge badge-blue">Asignada</span> o <span class="badge badge-green">Confirmada</span></li>
+      <li><strong>Cantidad de electores</strong></li>
+      <li><strong>Personero asignado</strong> (nombre y teléfono si disponible)</li>
+    </ul>
+  </div>
+
+  <!-- ============================== -->
+  <!-- MAPA                           -->
+  <!-- ============================== -->
+  <div class="section" id="mapa">
+    <h2>🗺️ Mapa de Cobertura</h2>
+    <p>El módulo de Mapa presenta una visualización geográfica interactiva del Perú con la cobertura por departamento.</p>
+    <h3>Interacción</h3>
+    <ul>
+      <li><strong>Acercar / Alejar:</strong> use los botones +/- o la rueda del ratón</li>
+      <li><strong>Pasar el cursor:</strong> muestra un tooltip con nombre, cobertura %, mesas totales y mesas cubiertas</li>
+      <li><strong>Clic en un departamento:</strong> navega al detalle de ese departamento</li>
+    </ul>
+    <h3>Escala de Colores del Mapa</h3>
+    <div class="color-row"><span class="color-swatch" style="background:#0369a1"></span> <strong>Azul oscuro:</strong> 100% de cobertura</div>
+    <div class="color-row"><span class="color-swatch" style="background:#0ea5e9"></span> <strong>Celeste:</strong> 70% – 99%</div>
+    <div class="color-row"><span class="color-swatch" style="background:#f59e0b"></span> <strong>Ámbar:</strong> 50% – 69%</div>
+    <div class="color-row"><span class="color-swatch" style="background:#f97316"></span> <strong>Naranja:</strong> 30% – 49%</div>
+    <div class="color-row"><span class="color-swatch" style="background:#ef4444"></span> <strong>Rojo:</strong> Menos del 30%</div>
+    <div class="callout callout-info">
+      <span class="callout-icon">👁️</span>
+      <div>Los supervisores ven los demás departamentos en gris atenuado. Solo pueden interactuar con su departamento asignado.</div>
+    </div>
+  </div>
+
+  <!-- ============================== -->
+  <!-- PERSONEROS                     -->
+  <!-- ============================== -->
+  <div class="section" id="personeros">
+    <h2>👥 Gestión de Personeros</h2>
+
+    <h3 id="registro-publico">Registro Público de Personero</h3>
+    <p>Cualquier persona puede registrarse como personero accediendo al enlace de registro (disponible desde la pantalla de login). No requiere autenticación.</p>
+    <ol class="steps">
+      <li>Ingrese su <strong>DNI</strong> (8 dígitos). El sistema consultará automáticamente si el DNI ya está registrado.</li>
+      <li>Si el DNI no existe en el sistema, se consulta la <strong>API de Factiliza</strong> para obtener automáticamente: nombres, apellidos, departamento, provincia, distrito y dirección.</li>
+      <li>Complete los campos restantes: <strong>celular</strong> (obligatorio), correo, grupo de votación/nro. de mesa.</li>
+      <li>Opcionalmente marque si es <strong>afiliado al partido</strong> o tiene <strong>experiencia previa</strong>.</li>
+      <li>Haga clic en <strong>"Registrar Personero"</strong>.</li>
+    </ol>
+    <div class="callout callout-success">
+      <span class="callout-icon">✅</span>
+      <div>Tras el registro exitoso aparecerá un mensaje de confirmación con la opción de registrar otro personero.</div>
+    </div>
+
+    <h3 id="lista-personeros">Lista de Personeros (Panel Interno)</h3>
+    <p>Accesible desde el menú lateral <strong>👥 Personeros</strong>. Permite buscar y gestionar personeros registrados.</p>
+    <h4>Búsqueda y Filtrado:</h4>
+    <ul>
+      <li><strong>Campo de búsqueda:</strong> buscar por DNI o nombre</li>
+      <li><strong>Filtro por estado:</strong> Todos, Pendiente, Asignado, Reserva, Confirmado</li>
+    </ul>
+    <h4>Información en la tabla:</h4>
+    <table>
+      <tr><th>Columna</th><th>Detalle</th></tr>
+      <tr><td>DNI</td><td>Documento de identidad (8 dígitos)</td></tr>
+      <tr><td>Nombre</td><td>Apellidos y nombres completos</td></tr>
+      <tr><td>Región</td><td>Departamento del personero</td></tr>
+      <tr><td>Grupo Votación</td><td>Número de mesa asignada para votar</td></tr>
+      <tr><td>Estado</td><td>Badge con color según estado actual</td></tr>
+      <tr><td>Contacto</td><td>Teléfono celular</td></tr>
+    </table>
+    <p>La tabla muestra 20 registros por página con navegación de paginación.</p>
+
+    <h4>Agregar Nuevo Personero (desde panel):</h4>
+    <p>Haga clic en el botón <strong>"+ Nuevo Personero"</strong> en la parte superior. Se abrirá un formulario modal con las mismas funcionalidades que el registro público (consulta DNI, auto-completado, validaciones).</p>
+
+    <h3 id="dni-lookup">Consulta Automática de DNI</h3>
+    <p>Tanto en el registro público como en el modal de nuevo personero:</p>
+    <ol class="steps">
+      <li>Escriba los <strong>8 dígitos</strong> del DNI en el campo correspondiente.</li>
+      <li>El sistema muestra <strong>"Consultando..."</strong> mientras verifica.</li>
+      <li>Si el DNI ya existe: muestra <span class="badge badge-red">Ya registrado</span> y bloquea el formulario.</li>
+      <li>Si el DNI es nuevo: muestra <span class="badge badge-green">Disponible</span> y autocompleta los datos personales (nombres, ubicación, dirección) obtenidos del servicio RENIEC/Factiliza.</li>
+    </ol>
+    <div class="callout callout-warning">
+      <span class="callout-icon">⚠️</span>
+      <div>Los campos autocompletados (nombres, apellidos, ubicación) quedan en modo de <strong>solo lectura</strong> para garantizar la integridad de los datos oficiales.</div>
+    </div>
+  </div>
+
+  <!-- ============================== -->
+  <!-- ASIGNACIONES                   -->
+  <!-- ============================== -->
+  <div class="section" id="asignaciones">
+    <h2>📋 Asignaciones</h2>
+    <p>Este módulo está disponible solo para <span class="badge badge-blue">Administradores</span> y <span class="badge badge-green">Coordinadores</span>. Permite asignar personeros a mesas de sufragio.</p>
+
+    <h4>Estadísticas de Asignación:</h4>
+    <p>En la parte superior se muestran contadores por estado:</p>
+    <table>
+      <tr><th>Estado</th><th>Color</th><th>Significado</th></tr>
+      <tr><td>Total</td><td><span class="badge badge-blue">Azul</span></td><td>Total de personeros en el sistema</td></tr>
+      <tr><td>Pendientes</td><td><span class="badge badge-gray">Gris</span></td><td>Registrados pero sin asignar a ninguna mesa</td></tr>
+      <tr><td>Asignados</td><td><span class="badge badge-blue">Azul</span></td><td>Asignados a una mesa específica</td></tr>
+      <tr><td>Reserva</td><td><span class="badge badge-amber">Ámbar</span></td><td>Asignados como suplentes/reserva</td></tr>
+      <tr><td>Confirmados</td><td><span class="badge badge-green">Verde</span></td><td>Confirmados para el día de la elección</td></tr>
+    </table>
+
+    <h3 id="auto-asignacion">⚡ Auto-Asignación</h3>
+    <p>El sistema puede asignar automáticamente personeros pendientes a las mesas que les corresponden según su grupo de votación.</p>
+    <ol class="steps">
+      <li>Haga clic en el botón <strong>"🚀 Ejecutar Auto-Asignación"</strong>.</li>
+      <li>Confirme la acción en el diálogo emergente.</li>
+      <li>El sistema procesará todos los personeros pendientes y mostrará un resumen:
+        <ul>
+          <li><strong>Asignados:</strong> personeros vinculados exitosamente a su mesa</li>
+          <li><strong>Reserva:</strong> personeros asignados como suplentes</li>
+          <li><strong>No encontrados:</strong> mesas no encontradas en el sistema</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="callout callout-info">
+      <span class="callout-icon">💡</span>
+      <div>La auto-asignación usa el número de mesa indicado por cada personero al registrarse. Si la mesa no existe en el padrón, el personero queda como "no encontrado".</div>
+    </div>
+
+    <h3 id="manual">✋ Asignación Manual</h3>
+    <p>Para asignar un personero específico a una mesa determinada:</p>
+    <ol class="steps">
+      <li>Ingrese el <strong>DNI del personero</strong> (8 dígitos).</li>
+      <li>Ingrese el <strong>Número de mesa</strong> (hasta 6 dígitos).</li>
+      <li>Haga clic en <strong>"Asignar"</strong>.</li>
+      <li>El sistema confirmará la asignación con un mensaje ✅ o mostrará un error ❌ si hay algún problema.</li>
+    </ol>
+
+    <h4>Historial de Asignaciones:</h4>
+    <p>En la sección inferior puede cargar las últimas 50 operaciones de asignación haciendo clic en <strong>"Cargar historial"</strong>. Muestra: fecha, tipo de acción, personero, mesa y quién realizó la operación.</p>
+  </div>
+
+  <!-- ============================== -->
+  <!-- COLORES                        -->
+  <!-- ============================== -->
+  <div class="section" id="colores">
+    <h2>🎨 Códigos de Color — Cobertura</h2>
+    <p>El sistema usa un esquema de colores consistente en todos los módulos para indicar el nivel de cobertura:</p>
+    <table>
+      <tr><th>Rango</th><th>Color</th><th>Significado</th></tr>
+      <tr>
+        <td>&lt; 30%</td>
+        <td><span class="badge badge-red">Rojo</span></td>
+        <td>Cobertura crítica — requiere atención urgente</td>
+      </tr>
+      <tr>
+        <td>30% – 70%</td>
+        <td><span class="badge badge-amber">Ámbar</span></td>
+        <td>Cobertura media — en progreso</td>
+      </tr>
+      <tr>
+        <td>70% – 99%</td>
+        <td><span style="background:#e0f2fe;color:#0369a1;padding:0.15rem 0.6rem;border-radius:20px;font-size:0.75rem;font-weight:600;">Celeste</span></td>
+        <td>Cobertura alta — buen avance</td>
+      </tr>
+      <tr>
+        <td>100%</td>
+        <td><span class="badge badge-blue">Azul</span></td>
+        <td>Cobertura completa — meta alcanzada</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ============================== -->
+  <!-- ESTADOS                        -->
+  <!-- ============================== -->
+  <div class="section" id="estados">
+    <h2>🏷️ Estados de Personero y Mesa</h2>
+    <h3>Estados de Personero</h3>
+    <table>
+      <tr><th>Estado</th><th>Badge</th><th>Descripción</th></tr>
+      <tr><td>Pendiente</td><td><span class="badge badge-gray">Pendiente</span></td><td>Registrado, aún sin asignar a mesa</td></tr>
+      <tr><td>Asignado</td><td><span class="badge badge-blue">Asignado</span></td><td>Vinculado a una mesa de sufragio</td></tr>
+      <tr><td>Reserva</td><td><span class="badge badge-amber">Reserva</span></td><td>Asignado como suplente de una mesa</td></tr>
+      <tr><td>Confirmado</td><td><span class="badge badge-green">Confirmado</span></td><td>Confirmado para asistir el día de la elección</td></tr>
+    </table>
+
+    <h3>Estados de Mesa</h3>
+    <table>
+      <tr><th>Estado</th><th>Badge</th><th>Descripción</th></tr>
+      <tr><td>Vacía</td><td><span class="badge badge-gray">Vacía</span></td><td>Sin personero asignado</td></tr>
+      <tr><td>Asignada</td><td><span class="badge badge-blue">Asignada</span></td><td>Tiene un personero asignado</td></tr>
+      <tr><td>Confirmada</td><td><span class="badge badge-green">Confirmada</span></td><td>El personero asignado ha sido confirmado</td></tr>
+    </table>
+  </div>
+
+  <!-- ============================== -->
+  <!-- COORDINADORES                  -->
+  <!-- ============================== -->
+  <div class="section" id="coordinadores">
+    <h2>🎖️ Tipos de Coordinadores</h2>
+    <p>El sistema maneja tres tipos de personeros según su rol:</p>
+    <table>
+      <tr><th>Tipo</th><th>Ámbito</th><th>Cantidad</th></tr>
+      <tr>
+        <td><strong>Coordinador Regional</strong></td>
+        <td>Un departamento completo</td>
+        <td>1 por departamento (26 en total)</td>
+      </tr>
+      <tr>
+        <td><strong>Coordinador de Local</strong></td>
+        <td>Un local de votación</td>
+        <td>1 por local de votación</td>
+      </tr>
+      <tr>
+        <td><strong>Personero de Mesa</strong></td>
+        <td>Una mesa de sufragio</td>
+        <td>1 por mesa (objetivo)</td>
+      </tr>
+    </table>
+    <h4>Visualización en el sistema:</h4>
+    <ul>
+      <li><strong>Coordinador Regional:</strong> aparece en las tarjetas de departamento y en la columna "Coordinador" de la tabla nacional. Se muestra en <strong style="color:#16a34a">verde</strong> cuando está asignado, o como <span class="badge badge-red">Vacante</span> cuando no hay coordinador.</li>
+      <li><strong>Coordinador de Local:</strong> aparece en las tarjetas de locales de votación (nivel distrito). En <strong style="color:#16a34a">verde</strong> si existe, o <span class="badge badge-red">Coord. Vacante</span> en rojo si falta.</li>
+    </ul>
+  </div>
+
+  <!-- ============================== -->
+  <!-- FAQ                            -->
+  <!-- ============================== -->
+  <div class="section" id="faq">
+    <h2>❓ Preguntas Frecuentes</h2>
+
+    <h3>¿Cómo sé qué regiones necesitan más atención?</h3>
+    <p>Use la <strong>vista Tabla</strong> en el Dashboard y ordene por la columna <strong>Cobertura</strong> (ascendente). Las regiones con menor cobertura aparecerán primero. Las que tengan 0% se resaltan en rojo. También revise la alerta de "regiones sin personero" en la parte superior.</p>
+
+    <h3>¿Qué significa la estrella ★ en las tarjetas?</h3>
+    <p>Indica que esa región es <strong>prioritaria según el análisis Pareto</strong>: forma parte del grupo que acumula el 80% de las mesas totales. Enfocar el esfuerzo en estas regiones produce el mayor impacto.</p>
+
+    <h3>¿Por qué no puedo ver el módulo de Asignaciones?</h3>
+    <p>El módulo de Asignaciones solo es accesible para usuarios con rol de <strong>Administrador</strong> o <strong>Coordinador</strong>. Si tiene rol de Supervisor o Visor, este módulo no aparecerá en el menú.</p>
+
+    <h3>¿Qué hago si el DNI dice "Ya registrado"?</h3>
+    <p>Significa que ya existe un personero con ese DNI en el sistema. No se puede registrar el mismo DNI dos veces. Puede buscarlo en la lista de Personeros para ver su estado actual.</p>
+
+    <h3>¿Por qué el DNI no autocompleta los datos?</h3>
+    <p>Posibles causas:</p>
+    <ul>
+      <li>El servicio de consulta RENIEC/Factiliza no está disponible temporalmente</li>
+      <li>El DNI no se encuentra en la base de datos de RENIEC</li>
+      <li>Problemas de conexión a internet</li>
+    </ul>
+    <p>En estos casos puede ingresar los datos manualmente.</p>
+
+    <h3>¿Puedo ver este sistema en mi celular?</h3>
+    <p>Sí. El sistema es responsivo y se adapta a pantallas pequeñas. El menú lateral se oculta automáticamente y el contenido se ajusta al ancho de la pantalla.</p>
+
+    <h3>¿Cómo se calcula la cobertura?</h3>
+    <p>Se calcula como: <strong>(personeros registrados ÷ total de mesas) × 100</strong>. El valor máximo mostrado es 100%. La columna "Faltan" muestra cuántas mesas aún no tienen personero asignado.</p>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="text-align:center; padding:2rem; color:#94a3b8; font-size:0.8rem;">
+    <p>Sistema de Gestión Electoral — Elecciones Generales Perú 2026</p>
+    <p>Manual generado en Marzo 2026</p>
+  </div>
+
+</div>
+
+</body>
+</html>

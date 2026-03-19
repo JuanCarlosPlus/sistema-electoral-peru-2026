@@ -1,7 +1,10 @@
 import { useState, useEffect } from 'react';
 import { parametroAPI } from '../../utils/api';
+import { useAuth } from '../../context/AuthContext';
 
 export default function ParametrosView() {
+  const { user } = useAuth();
+  const isAdmin = user?.role === 'admin';
   const [parametros, setParametros] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -63,16 +66,18 @@ export default function ParametrosView() {
     <div style={styles.container}>
       <div style={styles.header}>
         <h2 style={styles.title}>⚙️ Parámetros del Sistema</h2>
-        <div style={styles.actions}>
-          <button style={styles.seedBtn} onClick={handleSeed}>Crear Parámetros por Defecto</button>
-          <button style={styles.addBtn} onClick={() => setShowForm(true)}>+ Nuevo Parámetro</button>
-        </div>
+        {isAdmin && (
+          <div style={styles.actions}>
+            <button style={styles.seedBtn} onClick={handleSeed}>Crear Parámetros por Defecto</button>
+            <button style={styles.addBtn} onClick={() => setShowForm(true)}>+ Nuevo Parámetro</button>
+          </div>
+        )}
       </div>
 
       {error && <div style={styles.error}>{error}</div>}
       {success && <div style={styles.success}>{success}</div>}
 
-      {showForm && (
+      {showForm && isAdmin && (
         <div style={styles.formCard}>
           <h3 style={styles.formTitle}>Nuevo Parámetro</h3>
           <form onSubmit={handleCreate} style={styles.form}>
@@ -132,7 +137,9 @@ export default function ParametrosView() {
               ) : (
                 <div style={styles.paramValorWrap}>
                   <div style={styles.paramValor}>{p.valor}</div>
-                  <button style={styles.editBtn} onClick={() => { setEditClave(p.clave); setEditValor(p.valor); }}>Editar</button>
+                  {isAdmin && (
+                    <button style={styles.editBtn} onClick={() => { setEditClave(p.clave); setEditValor(p.valor); }}>Editar</button>
+                  )}
                 </div>
               )}
             </div>

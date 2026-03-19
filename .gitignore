@@ -14,6 +14,17 @@ dist-ssr
 
 # Environment
 .env
+.env.*
+!.env.example
+
+# Deploy/utility scripts (pueden contener credenciales)
+deploy-*.py
+fix-port-*.py
+check-vps*.py
+analyze-excel.py
+create-proposal.py
+test-battery.py
+deploy-package.tar.gz
 
 # Editor directories and files
 .vscode/*
